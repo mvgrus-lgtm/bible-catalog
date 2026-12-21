@@ -66,13 +66,29 @@
     if (!path) { node.removeAttribute('href'); return; }
     if (window.YANDEX_PUBLIC_CATALOG) {
       if (node.hasAttribute('download')) {
-        if (node.id === 'download-image') node.textContent = 'Открыть для скачивания ↗';
-        if (node.id === 'download-prompt') node.textContent = 'Открыть промпт на Диске ↗';
+        if (node.id === 'download-image') node.textContent = 'Скачать оригинал ↓';
+        if (node.id === 'download-prompt') node.textContent = 'Скачать промпт .txt ↓';
         node.download = filename || 'Файл';
         const rel = decodeURIComponent(path).split('/').map(encodeURIComponent).join('/');
-        node.href = 'https://disk.yandex.ru/d/a_HSmVrwqDeBdg/' + rel + '?download=1';
+        const viewerUrl = 'https://disk.yandex.ru/d/a_HSmVrwqDeBdg/' + rel + '?download=1';
+        node.href = viewerUrl;
         node.removeAttribute('download');
-        node.removeAttribute('aria-busy');
+        node.onclick = async event => {
+          event.preventDefault();
+          node.setAttribute('aria-busy', 'true');
+          try {
+            // Yandex returns a fresh, short-lived downloader URL for this exact
+            // file. Navigate to it directly so the browser saves the attachment.
+            const downloadUrl = await remoteDiskUrl(path);
+            window.location.assign(downloadUrl);
+          } catch (error) {
+            // Keep the public viewer as a fallback if Yandex blocks the API call.
+            console.error('Yandex direct download unavailable; opening viewer:', error);
+            window.location.assign(viewerUrl);
+          } finally {
+            node.removeAttribute('aria-busy');
+          }
+        };
         return;
       }
       node.href = '#';
@@ -270,7 +286,7 @@
     } else if (item.prompt_status === 'scene_only') body.append(el('span', 'status-pill pending', 'Промпт сюжета'));
     else if (item.prompt_status === 'unknown' || !(item.prompt_keys || []).length) body.append(el('span', 'status-pill pending', 'Промпт не установлен'));
     body.append(el('p', 'card-series', item.series || ''));
-    const footer = el('div', 'card-footer'); const link = el('a', '', window.YANDEX_PUBLIC_CATALOG ? (promptMode ? 'Открыть промпт на Диске ↗' : 'Открыть для скачивания ↗') : (promptMode ? 'Промпт .txt ↓' : 'Скачать ↓')); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
+    const footer = el('div', 'card-footer'); const link = el('a', '', promptMode ? 'Промпт .txt ↓' : 'Скачать ↓'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
     footer.append(el('span', 'card-size', promptMode ? ((item.image_keys || []).length ? format(item.image_keys.length) + ' изобр.' : 'Текст') : L.formatBytes(item.bytes)));
     body.append(footer); card.append(open, body); return card;
   }
