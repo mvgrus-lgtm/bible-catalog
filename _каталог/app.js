@@ -18,7 +18,7 @@
     const path = '/' + rel;
     if (!remoteDiskCache.has(path)) {
       const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/a_HSmVrwqDeBdg',path});
-      remoteDiskCache.set(path, fetch(endpoint, {headers:{'Content-Type':'application/json; charset=utf-8'}}).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
+      remoteDiskCache.set(path, fetch(endpoint).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
     }
     return remoteDiskCache.get(path);
   }
@@ -66,25 +66,13 @@
     if (!path) { node.removeAttribute('href'); return; }
     if (window.YANDEX_PUBLIC_CATALOG) {
       if (node.hasAttribute('download')) {
+        if (node.id === 'download-image') node.textContent = 'Открыть для скачивания ↗';
+        if (node.id === 'download-prompt') node.textContent = 'Открыть промпт на Диске ↗';
         node.download = filename || 'Файл';
-        node.href = '#';
-        node.onclick = async event => {
-          event.preventDefault();
-          if (node.getAttribute('aria-busy') === 'true') return;
-          node.setAttribute('aria-busy', 'true');
-          const openTab = window.open('', '_blank');
-          try {
-            const href = await remoteDiskUrl(path);
-            if (openTab) openTab.location.href = href;
-            else window.location.href = href;
-          } catch (error) {
-            if (openTab) openTab.close();
-            console.error('Yandex catalog download failed:', error);
-            toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска'));
-          } finally {
-            node.removeAttribute('aria-busy');
-          }
-        };
+        const rel = decodeURIComponent(path).split('/').map(encodeURIComponent).join('/');
+        node.href = 'https://disk.yandex.ru/d/a_HSmVrwqDeBdg/' + rel + '?download=1';
+        node.removeAttribute('download');
+        node.removeAttribute('aria-busy');
         return;
       }
       node.href = '#';
@@ -282,7 +270,7 @@
     } else if (item.prompt_status === 'scene_only') body.append(el('span', 'status-pill pending', 'Промпт сюжета'));
     else if (item.prompt_status === 'unknown' || !(item.prompt_keys || []).length) body.append(el('span', 'status-pill pending', 'Промпт не установлен'));
     body.append(el('p', 'card-series', item.series || ''));
-    const footer = el('div', 'card-footer'); const link = el('a', '', promptMode ? 'Промпт .txt ↓' : 'Скачать ↓'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
+    const footer = el('div', 'card-footer'); const link = el('a', '', window.YANDEX_PUBLIC_CATALOG ? (promptMode ? 'Открыть промпт на Диске ↗' : 'Открыть для скачивания ↗') : (promptMode ? 'Промпт .txt ↓' : 'Скачать ↓')); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
     footer.append(el('span', 'card-size', promptMode ? ((item.image_keys || []).length ? format(item.image_keys.length) + ' изобр.' : 'Текст') : L.formatBytes(item.bytes)));
     body.append(footer); card.append(open, body); return card;
   }
