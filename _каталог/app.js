@@ -195,7 +195,6 @@
     const counts = L.bookCounts(allItems(), { ...state, folder: '' });
     const search = L.normalize($('book-search').value);
     const list = $('book-list'); list.replaceChildren();
-    list.append(bookButton('', Object.values(counts).reduce((a, b) => a + b, 0), !state.book, true));
     function makeBranch(label, key, parent, selected, onSelect) {
       const details = el('details', 'catalog-branch');
       details.dataset.branchKey = key;
@@ -359,7 +358,10 @@
             detailObjectUrl = URL.createObjectURL(blob);
             imageNode.src = detailObjectUrl;
           }
-        }).catch(() => toast('Не удалось открыть оригинал с Яндекс.Диска.'));
+        }).catch(() => {
+          if (detailImage && detailImage.file === requestedFile && detailImage.thumb) imageNode.src = detailImage.thumb + '?v=20261222-18';
+          else toast('Не удалось открыть оригинал с Яндекс.Диска.');
+        });
       }
     } else $('detail-image').removeAttribute('src');
     $('detail-facts').replaceChildren(); fact('Серия', detailItem.series);
