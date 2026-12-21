@@ -12,6 +12,12 @@
   }
   const data = L.prepareCatalog(raw);
   const downloadIds = new Map([...data.images, ...data.prompts].map(item => [item.file, item.id]));
+  const downloadWorkerReady = 'serviceWorker' in navigator
+    ? navigator.serviceWorker.register('./download-worker.js', {scope:'./'}).then(() => navigator.serviceWorker.ready).catch(error => {
+        console.error('Download worker registration failed:', error);
+        return null;
+      })
+    : Promise.resolve(null);
   async function remoteDiskUrl(encodedPath) {
     const rel = decodeURIComponent(encodedPath);
     const path = '/' + rel;
@@ -69,32 +75,26 @@
         if (node.id === 'download-image') node.textContent = 'Скачать оригинал ↓';
         if (node.id === 'download-prompt') node.textContent = 'Скачать промпт .txt ↓';
         node.download = filename || 'Файл';
-        const rel = decodeURIComponent(path).split('/').map(encodeURIComponent).join('/');
-        const viewerUrl = 'https://disk.yandex.ru/d/a_HSmVrwqDeBdg/' + rel + '?download=1';
-        node.href = viewerUrl;
-        node.removeAttribute('download');
+        const downloadUrl = new URL('./__yandex-download', location.href);
+        downloadUrl.searchParams.set('path', '/' + decodeURIComponent(path));
+        downloadUrl.searchParams.set('filename', filename || 'Файл');
+        node.href = downloadUrl.href;
+        node.download = filename || 'Файл';
         node.onclick = async event => {
+          if (navigator.serviceWorker && navigator.serviceWorker.controller) return;
           event.preventDefault();
           node.setAttribute('aria-busy', 'true');
           try {
-            // Fetch through Yandex's CORS-enabled public link, then trigger a
-            // same-page blob download. Navigating to downloader.disk.yandex.ru
-            // is blocked by some browsers and webviews even for attachments.
-            const downloadUrl = await remoteDiskUrl(path);
-            const response = await fetch(downloadUrl);
-            if (!response.ok) throw new Error('Yandex download ' + response.status);
-            const objectUrl = URL.createObjectURL(await response.blob());
-            const download = document.createElement('a');
-            download.href = objectUrl;
-            download.download = filename || 'Файл';
-            download.hidden = true;
-            document.body.append(download);
-            download.click();
-            download.remove();
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+            const ready = await downloadWorkerReady;
+            if (!ready) throw new Error('Браузер не поддерживает загрузку через service worker');
+            if (!navigator.serviceWorker.controller) await new Promise((resolve, reject) => {
+              const timer = setTimeout(() => reject(new Error('Не удалось активировать загрузчик')), 5000);
+              navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(timer); resolve(); }, {once:true});
+            });
+            location.assign(downloadUrl.href);
           } catch (error) {
-            console.error('Yandex direct download failed:', error);
-            toast('Не удалось скачать файл. Проверьте подключение и попробуйте ещё раз.');
+            console.error('Yandex download worker unavailable:', error);
+            toast('Загрузчик ещё не активен. Обновите страницу и попробуйте снова.');
           } finally {
             node.removeAttribute('aria-busy');
           }
