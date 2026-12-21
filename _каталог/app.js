@@ -91,7 +91,14 @@
         node.download = filename || 'Файл';
         node.dataset.yandexPath = path;
         node.setAttribute('aria-busy', 'true');
-        if (yandexDownloadObserver) yandexDownloadObserver.observe(node);
+        if (yandexDownloadObserver) {
+          // Cards are assembled in a detached DocumentFragment. Observe only after
+          // renderGrid appends them, otherwise IntersectionObserver reports them out
+          // of view and never prepares the signed download URL.
+          queueMicrotask(() => {
+            if (node.isConnected) yandexDownloadObserver.observe(node);
+          });
+        }
         else prepareYandexDownload(node, path).catch(error => console.error('Yandex URL lookup failed:', error));
         node.onclick = async event => {
           if (node.dataset.yandexReady === 'true') return;
