@@ -38,3 +38,16 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
 .mobile-catalog .detail-visual{display:flex;align-items:center;justify-content:center;height:auto;min-height:0;padding:8px;overflow:visible}
 .mobile-catalog .detail-visual img{display:block;width:100%;height:auto;max-width:100%;max-height:72dvh;object-fit:contain}
 .mobile-catalog .detail-visual img[hidden]{display:none}
+
+/* Match the desktop gallery: fixed preview frame, image contained without cropping. */
+.mobile-catalog .card-open,.mobile-catalog .prompt-card .card-open{aspect-ratio:4/3}
+.mobile-catalog .card-open img{height:100%;object-fit:contain}
+.mobile-catalog .card-kicker{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:4px}
+.mobile-catalog .card-series,.mobile-catalog .status-pill{display:none}
+.mobile-catalog .card-footer .download-button{min-height:30px;padding:6px 9px;font-size:10px}
+@media(max-width:540px){
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-kicker{display:block;font-size:8px;line-height:1.2;margin:0 0 3px}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer .download-button{min-height:23px;padding:3px 5px;font-size:8px}
+  html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer .download-button{font-size:0;padding:3px 7px}
+  html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer .download-button::after{content:"↓";font-size:14px}
+}

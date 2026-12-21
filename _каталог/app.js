@@ -287,10 +287,8 @@
     if (promptMode) {
       body.append(el('span', 'status-pill' + (image ? '' : ' pending'), image ? 'Есть картина' : 'Без изображения'));
       body.append(el('p', 'prompt-preview', item.text || 'Текст отсутствует'));
-    } else if (item.prompt_status === 'scene_only') body.append(el('span', 'status-pill pending', 'Промпт сюжета'));
-    else if (item.prompt_status === 'unknown' || !(item.prompt_keys || []).length) body.append(el('span', 'status-pill pending', 'Промпт не установлен'));
-    body.append(el('p', 'card-series', item.series || ''));
-    const footer = el('div', 'card-footer'); const link = el('a', '', promptMode ? 'Промпт .txt ↓' : 'Скачать ↓'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
+    }
+    const footer = el('div', 'card-footer'); const link = el('a', 'download-button', promptMode ? 'Скачать промпт ↓' : 'Скачать ↓'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
     footer.append(el('span', 'card-size', promptMode ? ((item.image_keys || []).length ? format(item.image_keys.length) + ' изобр.' : 'Текст') : L.formatBytes(item.bytes)));
     body.append(footer); card.append(open, body); return card;
   }
