@@ -28,13 +28,13 @@ async function downloadFile(url) {
 
     const fileResponse = await fetch(result.href, {mode:'cors', cache:'no-store'});
     if (!fileResponse.ok) throw new Error('Yandex file ' + fileResponse.status);
+    const asciiName = filename.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_') || 'download';
     const headers = new Headers({
       'Content-Type': fileResponse.headers.get('Content-Type') || 'application/octet-stream',
-      'Content-Disposition': "attachment; filename*=UTF-8''" + encodeURIComponent(filename),
-      'Cache-Control': 'no-store'
+      'Content-Disposition': 'attachment; filename="' + asciiName + '"; filename*=UTF-8\'\'' + encodeURIComponent(filename),
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff'
     });
-    const length = fileResponse.headers.get('Content-Length');
-    if (length) headers.set('Content-Length', length);
     return new Response(fileResponse.body, {status:200, headers});
   } catch (error) {
     return new Response('Скачивание с Яндекс.Диска не удалось: ' + (error.message || error), {

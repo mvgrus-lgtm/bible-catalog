@@ -13,7 +13,20 @@
   const data = L.prepareCatalog(raw);
   const downloadIds = new Map([...data.images, ...data.prompts].map(item => [item.file, item.id]));
   const downloadWorkerReady = 'serviceWorker' in navigator
-    ? navigator.serviceWorker.register('./download-worker.js', {scope:'./'}).then(() => navigator.serviceWorker.ready).catch(error => {
+    ? navigator.serviceWorker.register('./download-worker.js', {scope:'./'}).then(() => navigator.serviceWorker.ready).then(registration => {
+        // Make the worker control this page before the user clicks a download.
+        // Otherwise the async first-click fallback loses the browser's user gesture.
+        if (!navigator.serviceWorker.controller) {
+          try {
+            const key = 'bible-catalog-download-worker-controlled';
+            if (sessionStorage.getItem(key) !== '1') {
+              sessionStorage.setItem(key, '1');
+              location.reload();
+            }
+          } catch (_) {}
+        }
+        return registration;
+      }).catch(error => {
         console.error('Download worker registration failed:', error);
         return null;
       })
@@ -80,24 +93,10 @@
         downloadUrl.searchParams.set('filename', filename || 'Файл');
         node.href = downloadUrl.href;
         node.download = filename || 'Файл';
-        node.onclick = async event => {
+        node.onclick = event => {
           if (navigator.serviceWorker && navigator.serviceWorker.controller) return;
           event.preventDefault();
-          node.setAttribute('aria-busy', 'true');
-          try {
-            const ready = await downloadWorkerReady;
-            if (!ready) throw new Error('Браузер не поддерживает загрузку через service worker');
-            if (!navigator.serviceWorker.controller) await new Promise((resolve, reject) => {
-              const timer = setTimeout(() => reject(new Error('Не удалось активировать загрузчик')), 5000);
-              navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(timer); resolve(); }, {once:true});
-            });
-            location.assign(downloadUrl.href);
-          } catch (error) {
-            console.error('Yandex download worker unavailable:', error);
-            toast('Загрузчик ещё не активен. Обновите страницу и попробуйте снова.');
-          } finally {
-            node.removeAttribute('aria-busy');
-          }
+          toast('Загрузчик ещё запускается. Обновите страницу и нажмите «Скачать» ещё раз.');
         };
         return;
       }
