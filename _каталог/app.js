@@ -18,7 +18,7 @@
     const path = '/' + rel;
     if (!remoteDiskCache.has(path)) {
       const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/a_HSmVrwqDeBdg',path});
-      remoteDiskCache.set(path, fetch(endpoint).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
+      remoteDiskCache.set(path, fetch(endpoint, {headers:{'Content-Type':'application/json; charset=utf-8'}}).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
     }
     return remoteDiskCache.get(path);
   }
@@ -72,17 +72,13 @@
           event.preventDefault();
           if (node.getAttribute('aria-busy') === 'true') return;
           node.setAttribute('aria-busy', 'true');
+          const openTab = window.open('', '_blank');
           try {
-            const blob = await remoteDiskBlob(path);
-            const objectUrl = URL.createObjectURL(blob);
-            const download = document.createElement('a');
-            download.href = objectUrl;
-            download.download = node.download;
-            document.body.append(download);
-            download.click();
-            download.remove();
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+            const href = await remoteDiskUrl(path);
+            if (openTab) openTab.location.href = href;
+            else window.location.href = href;
           } catch (error) {
+            if (openTab) openTab.close();
             console.error('Yandex catalog download failed:', error);
             toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска'));
           } finally {
