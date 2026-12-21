@@ -67,9 +67,28 @@
     if (window.YANDEX_PUBLIC_CATALOG) {
       if (node.hasAttribute('download')) {
         node.download = filename || 'Файл';
-        const rel = decodeURIComponent(path).split('/').map(encodeURIComponent).join('/');
-        node.href = 'https://disk.yandex.ru/d/a_HSmVrwqDeBdg/' + rel + '?download=1';
-        node.removeAttribute('aria-busy');
+        node.href = '#';
+        node.onclick = async event => {
+          event.preventDefault();
+          if (node.getAttribute('aria-busy') === 'true') return;
+          node.setAttribute('aria-busy', 'true');
+          try {
+            const blob = await remoteDiskBlob(path);
+            const objectUrl = URL.createObjectURL(blob);
+            const download = document.createElement('a');
+            download.href = objectUrl;
+            download.download = node.download;
+            document.body.append(download);
+            download.click();
+            download.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+          } catch (error) {
+            console.error('Yandex catalog download failed:', error);
+            toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска'));
+          } finally {
+            node.removeAttribute('aria-busy');
+          }
+        };
         return;
       }
       node.href = '#';
