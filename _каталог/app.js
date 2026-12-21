@@ -27,17 +27,6 @@
     if (!response.ok) throw new Error('Yandex download ' + response.status);
     return response.blob();
   }
-  function saveBlob(blob, filename) {
-    const objectUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = objectUrl;
-    link.download = filename || 'Файл';
-    link.style.display = 'none';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-  }
   const $ = id => document.getElementById(id);
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
   const format = n => Number(n || 0).toLocaleString('ru');
@@ -83,10 +72,16 @@
         const shouldOpen = !node.hasAttribute('download');
         const openTab = shouldOpen ? window.open('', '_blank') : null;
         try {
+          if (!shouldOpen) {
+            // Yandex's signed URL is already served with Content-Disposition: attachment.
+            // Navigating to it lets the browser download directly, without a large Blob
+            // allocation or a delayed synthetic click that browsers may block.
+            window.location.href = await remoteDiskUrl(path);
+            return;
+          }
           const blob = await remoteDiskBlob(path);
           const objectUrl = URL.createObjectURL(blob);
-          if (shouldOpen && openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
-          else { if (openTab) openTab.close(); saveBlob(blob, filename || 'Файл'); }
+          if (openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
         } catch (error) { if (openTab) openTab.close(); console.error('Yandex catalog download failed:', error); toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска')); }
       };
       return;
