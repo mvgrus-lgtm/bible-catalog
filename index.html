@@ -14,12 +14,18 @@
   </script>
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
-  <link rel="stylesheet" href="_каталог/style.css?v=20261222-12">
+  <link rel="stylesheet" href="_каталог/style.css?v=20261222-14">
 </head>
 <body>
   <a class="skip-link" href="#results">Перейти к картинам</a>
   <header class="page-header compact-header">
     <h1>Картины Библии</h1>
+    <nav class="section-nav" aria-label="Основные разделы">
+      <button type="button" data-menu-section="prophecies" aria-expanded="false">Пророчества Библии <span aria-hidden="true">⌄</span></button>
+      <button type="button" data-menu-section="bible" aria-expanded="false">Библия <span aria-hidden="true">⌄</span></button>
+      <button type="button" data-menu-section="conflict" aria-expanded="false">Великая борьба <span aria-hidden="true">⌄</span></button>
+    </nav>
+    <div id="section-menu" class="section-menu" hidden></div>
     <form id="search-form" class="search-bar" role="search">
       <svg class="search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       <label class="sr-only" for="search">Поиск по коллекции</label>
@@ -33,13 +39,7 @@
     <div hidden><span id="images-tab-count"></span><span id="prompts-tab-count"></span><span id="footer-stats"></span><span id="updated"></span><div id="collection-stats"></div></div>
   </header>
   <div class="workspace">
-    <aside class="sidebar" aria-label="Разделы и книги"><div class="sidebar-heading"><h2>Разделы и книги</h2><button id="reset-sidebar" class="text-button" type="button" hidden>Сбросить</button></div><label class="sr-only" for="book-search">Найти раздел или книгу</label><input id="book-search" class="book-search" type="search" placeholder="Найти раздел или книгу…" autocomplete="off"><nav class="quick-sections" aria-label="Быстрый переход к разделам">
-<button type="button" data-section="Пророчества Библии">Пророчества</button>
-<button type="button" data-section="Библия">Библия</button>
-<button type="button" data-section="Библия/Старый Завет">Старый Завет</button>
-<button type="button" data-section="Библия/Новый Завет">Новый Завет</button>
-<button type="button" data-section="Великая борьба">Великая борьба</button>
-</nav><nav id="book-list" class="book-list"></nav></aside>
+    <aside class="sidebar" aria-label="Разделы и книги"><div class="sidebar-heading"><h2>Разделы и книги</h2><button id="reset-sidebar" class="text-button" type="button" hidden>Сбросить</button></div><label class="sr-only" for="book-search">Найти раздел или книгу</label><input id="book-search" class="book-search" type="search" placeholder="Найти раздел или книгу…" autocomplete="off"><nav id="book-list" class="book-list"></nav></aside>
     <main id="results" tabindex="-1">
       <div class="gallery-toolbar">
       <div class="select-control density-control"><label for="columns">Картин в строке</label><select id="columns"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
@@ -60,6 +60,6 @@
   <script src="_каталог/logic.js?v=20261215-15"></script>
   <script src="_каталог/data.js?v=20261215-10"></script>
   <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
-  <script src="_каталог/app.js?v=20261222-14"></script>
+  <script src="_каталог/app.js?v=20261222-17"></script>
 </body>
 </html>

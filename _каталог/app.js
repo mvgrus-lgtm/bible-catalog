@@ -432,6 +432,63 @@
   $('book-search').addEventListener('input', renderBooks);
   $('theme').addEventListener('change', event => patch({ theme: event.target.value })); $('series').addEventListener('change', event => patch({ series: event.target.value })); $('sort').addEventListener('change', event => patch({ sort: event.target.value }));
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => patch({ view: button.dataset.view }));
+  const sectionMenu = $('section-menu');
+  const sectionButtons = [...document.querySelectorAll('[data-menu-section]')];
+  const sectionLabels = { prophecies: 'Пророчества Библии', bible: 'Библия', conflict: 'Великая борьба' };
+  function closeSectionMenu() {
+    sectionMenu.hidden = true;
+    sectionButtons.forEach(button => button.setAttribute('aria-expanded', 'false'));
+  }
+  function fillSectionMenu(section, testament = '') {
+    sectionMenu.replaceChildren();
+    const heading = el('div', 'section-menu-heading', testament ? 'Библия · ' + testament : sectionLabels[section]);
+    sectionMenu.append(heading);
+    if (section === 'bible' && !testament) {
+      for (const label of ['Старый Завет', 'Новый Завет']) {
+        const button = el('button', 'section-subsection', label);
+        button.type = 'button'; button.addEventListener('click', () => fillSectionMenu('bible', label));
+        sectionMenu.append(button);
+      }
+      return;
+    }
+    if (testament) {
+      const back = el('button', 'section-menu-back', '← Все разделы Библии'); back.type = 'button';
+      back.addEventListener('click', () => fillSectionMenu('bible'));
+      sectionMenu.append(back);
+    }
+    const books = BOOKS.filter(book => section === 'prophecies'
+      ? book.testament === 'Пророчества Библии'
+      : section === 'conflict'
+        ? book.testament === 'Великая борьба'
+        : book.testament === 'Библия · ' + testament);
+    const list = el('div', 'section-book-list');
+    const counts = L.bookCounts(data.images, { ...state, book: '', folder: '' });
+    for (const book of books) {
+      const button = el('button', 'section-book', book.name);
+      button.type = 'button';
+      if (counts[book.name] != null) button.append(el('span', 'count', format(counts[book.name])));
+      button.addEventListener('click', () => {
+        closeSectionMenu();
+        patch({ book: book.name, folder: '', q: '', theme: '', series: '', view: 'images' });
+      });
+      list.append(button);
+    }
+    sectionMenu.append(list);
+  }
+  for (const button of sectionButtons) button.addEventListener('click', () => {
+    const section = button.dataset.menuSection;
+    const sameOpen = !sectionMenu.hidden && sectionMenu.dataset.section === section;
+    if (sameOpen) { closeSectionMenu(); return; }
+    sectionMenu.dataset.section = section;
+    sectionButtons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+    fillSectionMenu(section);
+    sectionMenu.hidden = false;
+  });
+  document.addEventListener('click', event => {
+    if (!sectionMenu.hidden && !event.target.closest('.section-nav') && !event.target.closest('#section-menu')) closeSectionMenu();
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSectionMenu(); });
+
   for (const button of document.querySelectorAll('[data-section]')) {
     button.addEventListener('click', () => {
       const key = button.dataset.section;

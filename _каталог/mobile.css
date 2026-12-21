@@ -51,3 +51,22 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
   html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer .download-button{font-size:0;padding:3px 7px}
   html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer .download-button::after{content:"↓";font-size:14px}
 }
+
+/* Matching quiet editorial mobile layout. */
+.mobile-catalog .compact-header{position:relative;display:flex;align-items:center;gap:8px;padding:10px 14px 12px;background:var(--white)}
+.mobile-catalog .compact-header h1{font:normal 24px/1.15 Georgia,"Times New Roman",serif;color:var(--green)}
+.mobile-catalog #mobile-menu{border:1px solid #b8c5b8;background:#f4f2eb;color:var(--green);border-radius:7px;padding:8px 10px;font-size:12px}
+.mobile-catalog .version-link{font-size:11px;color:var(--green);margin-left:auto}
+.mobile-catalog .compact-header .section-nav{order:4;flex:1 0 100%;grid-column:auto;grid-row:auto;gap:6px}
+.mobile-catalog .section-nav button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 5px;font:600 12px/1.2 Georgia,"Times New Roman",serif}
+.mobile-catalog .section-nav button span{margin-left:3px;font-size:15px}
+.mobile-catalog .section-menu{order:5;flex:1 0 100%;grid-column:auto;grid-row:auto;max-height:42dvh;padding:9px}
+.mobile-catalog .section-book-list{grid-template-columns:1fr}
+.mobile-catalog .compact-header .search-bar{order:6;flex:1 0 100%;grid-column:auto;grid-row:auto;max-width:none}
+.mobile-catalog .sidebar{background:var(--green);color:#f7f5ee}
+.mobile-catalog .sidebar-heading h2{color:#fffdf8}
+@media(max-width:400px){
+ .mobile-catalog .compact-header{padding-left:10px;padding-right:10px}
+ .mobile-catalog .section-nav{gap:4px}
+ .mobile-catalog .section-nav button{font-size:10px;padding:6px 3px}
+}

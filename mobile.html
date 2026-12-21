@@ -6,13 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
-  <link rel="stylesheet" href="_каталог/style.css?v=20261222-12">
-  <link rel="stylesheet" href="_каталог/mobile.css?v=20261222-20">
+  <link rel="stylesheet" href="_каталог/style.css?v=20261222-14">
+  <link rel="stylesheet" href="_каталог/mobile.css?v=20261222-22">
 </head>
 <body class="mobile-catalog">
   <a class="skip-link" href="#results">Перейти к картинам</a>
   <header class="page-header compact-header">
-    <button id="mobile-menu" type="button" aria-label="Открыть разделы" aria-expanded="false">☰ <span>Разделы</span></button><h1>Картины Библии</h1><a class="version-link" href="index.html?view=desktop">Версия для ПК</a>
+    <button id="mobile-menu" type="button" aria-label="Открыть все книги и подразделы" aria-expanded="false">☰ <span>Все книги</span></button><h1>Картины Библии</h1><a class="version-link" href="index.html?view=desktop">Версия для ПК</a>
+    <nav class="section-nav" aria-label="Основные разделы">
+      <button type="button" data-menu-section="prophecies" aria-expanded="false">Пророчества Библии <span aria-hidden="true">⌄</span></button>
+      <button type="button" data-menu-section="bible" aria-expanded="false">Библия <span aria-hidden="true">⌄</span></button>
+      <button type="button" data-menu-section="conflict" aria-expanded="false">Великая борьба <span aria-hidden="true">⌄</span></button>
+    </nav>
+    <div id="section-menu" class="section-menu" hidden></div>
     <form id="search-form" class="search-bar" role="search">
       <svg class="search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
       <label class="sr-only" for="search">Поиск по коллекции</label>
@@ -26,13 +32,7 @@
     <div hidden><span id="images-tab-count"></span><span id="prompts-tab-count"></span><span id="footer-stats"></span><span id="updated"></span><div id="collection-stats"></div></div>
   </header>
   <div class="workspace">
-    <aside id="mobile-sidebar" class="sidebar" aria-label="Разделы и книги"><div class="sidebar-heading"><button id="mobile-close" type="button" aria-label="Закрыть меню">×</button><h2>Разделы и книги</h2><button id="reset-sidebar" class="text-button" type="button" hidden>Сбросить</button></div><label class="sr-only" for="book-search">Найти раздел или книгу</label><input id="book-search" class="book-search" type="search" placeholder="Найти раздел или книгу…" autocomplete="off"><nav class="quick-sections" aria-label="Быстрый переход к разделам">
-<button type="button" data-section="Пророчества Библии">Пророчества</button>
-<button type="button" data-section="Библия">Библия</button>
-<button type="button" data-section="Библия/Старый Завет">Старый Завет</button>
-<button type="button" data-section="Библия/Новый Завет">Новый Завет</button>
-<button type="button" data-section="Великая борьба">Великая борьба</button>
-</nav><nav id="book-list" class="book-list"></nav></aside>
+    <aside id="mobile-sidebar" class="sidebar" aria-label="Разделы и книги"><div class="sidebar-heading"><button id="mobile-close" type="button" aria-label="Закрыть меню">×</button><h2>Разделы и книги</h2><button id="reset-sidebar" class="text-button" type="button" hidden>Сбросить</button></div><label class="sr-only" for="book-search">Найти раздел или книгу</label><input id="book-search" class="book-search" type="search" placeholder="Найти раздел или книгу…" autocomplete="off"><nav id="book-list" class="book-list"></nav></aside>
     <main id="results" tabindex="-1">
       <div class="gallery-toolbar">
       <div class="select-control density-control"><label for="columns">Картин в строке</label><select id="columns"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
@@ -53,7 +53,7 @@
   <script src="_каталог/logic.js?v=20261215-15"></script>
   <script src="_каталог/data.js?v=20261215-10"></script>
   <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
-  <script src="_каталог/app.js?v=20261222-14"></script>
+  <script src="_каталог/app.js?v=20261222-17"></script>
 <button id="mobile-backdrop" type="button" aria-label="Закрыть меню" hidden></button><script src="_каталог/mobile.js"></script>
 </body>
 </html>
