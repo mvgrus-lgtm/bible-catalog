@@ -508,6 +508,11 @@
     });
   }
   $('reset-sidebar').addEventListener('click', () => patch({ book: '', folder: '' }));
+  const allCatalogButton = $('sidebar-all-catalog');
+  if (allCatalogButton) allCatalogButton.addEventListener('click', () => {
+    $('book-search').value = '';
+    patch({ q: '', book: '', folder: '', theme: '', series: '', view: 'images' });
+  });
   $('reset-all').addEventListener('click', () => { $('book-search').value = ''; patch({ ...L.DEFAULT_STATE, view: state.view }); });
   $('load-more').addEventListener('click', () => { limit += pageSize; renderGrid(); });
 
