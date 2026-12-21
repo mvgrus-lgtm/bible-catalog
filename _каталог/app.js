@@ -88,16 +88,11 @@
         if (node.id === 'download-image') node.textContent = 'Скачать оригинал ↓';
         if (node.id === 'download-prompt') node.textContent = 'Скачать промпт .txt ↓';
         node.download = filename || 'Файл';
-        const downloadUrl = new URL('./__yandex-download', location.href);
+        const downloadUrl = new URL('https://bible-catalog-download.8262hpnmzs.workers.dev/');
         downloadUrl.searchParams.set('path', '/' + decodeURIComponent(path));
         downloadUrl.searchParams.set('filename', filename || 'Файл');
         node.href = downloadUrl.href;
         node.download = filename || 'Файл';
-        node.onclick = event => {
-          if (navigator.serviceWorker && navigator.serviceWorker.controller) return;
-          event.preventDefault();
-          toast('Загрузчик ещё запускается. Обновите страницу и нажмите «Скачать» ещё раз.');
-        };
         return;
       }
       node.href = '#';

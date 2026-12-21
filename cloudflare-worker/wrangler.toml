@@ -1,0 +1,8 @@
+name = "bible-catalog-download"
+main = "src/index.js"
+compatibility_date = "2026-12-21"
+workers_dev = true
+account_id = "cc41b9ed8e33eda754108254b2410d8b"
+
+[vars]
+PUBLIC_KEY = "https://disk.yandex.ru/d/a_HSmVrwqDeBdg"
