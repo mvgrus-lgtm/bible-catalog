@@ -349,12 +349,20 @@
     if (detailObjectUrl) { URL.revokeObjectURL(detailObjectUrl); detailObjectUrl = null; }
     if (visual) {
       const imageNode = $('detail-image');
+      imageNode.onerror = () => {
+        if (detailImage && detailImage.thumb && imageNode.dataset.thumbFallback !== 'true') {
+          imageNode.dataset.thumbFallback = 'true';
+          imageNode.src = new URL(detailImage.thumb + '?v=20261222-19', location.href).href;
+        }
+      };
+      imageNode.dataset.thumbFallback = 'false';
       imageNode.src = window.YANDEX_PUBLIC_CATALOG ? '' : detailImage.file;
       imageNode.alt = detailImage.title || detailItem.title;
       if (window.YANDEX_PUBLIC_CATALOG) {
         const requestedFile = detailImage.file;
         remoteDiskBlob(requestedFile).then(blob => {
           if (detailImage && detailImage.file === requestedFile && $('detail-dialog').open) {
+            if (!blob.type || !blob.type.startsWith('image/')) throw new Error('Yandex returned a non-image file');
             detailObjectUrl = URL.createObjectURL(blob);
             imageNode.src = detailObjectUrl;
           }
