@@ -15,9 +15,9 @@
   const remoteDiskCache = new Map();
   async function remoteDiskUrl(encodedPath) {
     const rel = decodeURIComponent(encodedPath);
-    const path = '/Картины Библии/' + rel;
+    const path = '/' + rel;
     if (!remoteDiskCache.has(path)) {
-      const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/I_KIKy2raus64g',path});
+      const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/a_HSmVrwqDeBdg',path});
       remoteDiskCache.set(path, fetch(endpoint).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
     }
     return remoteDiskCache.get(path);
