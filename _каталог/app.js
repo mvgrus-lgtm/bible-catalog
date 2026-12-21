@@ -276,7 +276,7 @@
     const card = el('article', 'card' + (promptMode ? ' prompt-card' : ''));
     const open = el('button', 'card-open'); open.type = 'button'; open.setAttribute('aria-label', 'Открыть: ' + item.title);
     if (image && (image.thumb || image.file)) {
-      const img = el('img'); img.src = image.thumb || image.file; img.alt = item.title || ''; img.loading = 'lazy'; img.decoding = 'async';
+      const img = el('img'); img.src = image.thumb ? image.thumb + '?v=20261222-14' : image.file; img.alt = item.title || ''; img.loading = 'lazy'; img.decoding = 'async';
       img.addEventListener('error', () => { if (image.thumb && img.getAttribute('src') !== image.file) img.src = image.file; });
       open.append(img, el('span', 'card-image-overlay', promptMode ? 'Посмотреть промпт' : 'Рассмотреть картину'));
     } else { const placeholder = el('div', 'prompt-placeholder'); placeholder.append(el('strong', '', 'П'), el('span', '', 'Текст промпта')); open.append(placeholder); }
