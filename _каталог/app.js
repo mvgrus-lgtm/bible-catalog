@@ -22,6 +22,22 @@
     }
     return remoteDiskCache.get(path);
   }
+  async function remoteDiskBlob(encodedPath) {
+    const response = await fetch(await remoteDiskUrl(encodedPath));
+    if (!response.ok) throw new Error('Yandex download ' + response.status);
+    return response.blob();
+  }
+  function saveBlob(blob, filename) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename || 'Файл';
+    link.style.display = 'none';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+  }
   const $ = id => document.getElementById(id);
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
   const format = n => Number(n || 0).toLocaleString('ru');
@@ -48,6 +64,7 @@
   let filtered = [];
   let detailItem = null;
   let detailImage = null;
+  let detailObjectUrl = null;
   let selectedPrompt = null;
   let opener = null;
   let toastTimer;
@@ -61,7 +78,17 @@
     if (window.YANDEX_PUBLIC_CATALOG) {
       node.href = '#';
       if (node.hasAttribute('download')) node.download = filename || 'Файл';
-      node.onclick = async event => { event.preventDefault(); try { node.href = await remoteDiskUrl(path); window.location.href = node.href; } catch (_) { toast('Не удалось получить файл с Яндекс.Диска.'); } };
+      node.onclick = async event => {
+        event.preventDefault();
+        const shouldOpen = !node.hasAttribute('download');
+        const openTab = shouldOpen ? window.open('', '_blank') : null;
+        try {
+          const blob = await remoteDiskBlob(path);
+          const objectUrl = URL.createObjectURL(blob);
+          if (shouldOpen && openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
+          else { if (openTab) openTab.close(); saveBlob(blob, filename || 'Файл'); }
+        } catch (_) { if (openTab) openTab.close(); toast('Не удалось получить файл с Яндекс.Диска.'); }
+      };
       return;
     }
     node.href = path;
@@ -303,7 +330,21 @@
     for (const tag of detailItem.tags || []) { const button = el('button', '', tag); button.type = 'button'; button.addEventListener('click', () => { closeDetail(); patch({ theme: tag }); }); $('detail-tags').append(button); }
     const visual = Boolean(detailImage && detailImage.file);
     $('detail-image').hidden = !visual; $('detail-no-image').hidden = visual;
-    if (visual) { $('detail-image').src = window.YANDEX_PUBLIC_CATALOG ? '' : detailImage.file; $('detail-image').alt = detailImage.title || detailItem.title; if (window.YANDEX_PUBLIC_CATALOG) remoteDiskUrl(detailImage.file).then(url => { if ($('detail-image').alt === (detailImage.title || detailItem.title)) $('detail-image').src = url; }).catch(() => toast('Не удалось открыть оригинал с Яндекс.Диска.')); } else $('detail-image').removeAttribute('src');
+    if (detailObjectUrl) { URL.revokeObjectURL(detailObjectUrl); detailObjectUrl = null; }
+    if (visual) {
+      const imageNode = $('detail-image');
+      imageNode.src = window.YANDEX_PUBLIC_CATALOG ? '' : detailImage.file;
+      imageNode.alt = detailImage.title || detailItem.title;
+      if (window.YANDEX_PUBLIC_CATALOG) {
+        const requestedFile = detailImage.file;
+        remoteDiskBlob(requestedFile).then(blob => {
+          if (detailImage && detailImage.file === requestedFile && $('detail-dialog').open) {
+            detailObjectUrl = URL.createObjectURL(blob);
+            imageNode.src = detailObjectUrl;
+          }
+        }).catch(() => toast('Не удалось открыть оригинал с Яндекс.Диска.'));
+      }
+    } else $('detail-image').removeAttribute('src');
     $('detail-facts').replaceChildren(); fact('Серия', detailItem.series);
     if (visual) { fact('Размер', detailImage.width && detailImage.height ? detailImage.width + ' × ' + detailImage.height + ' пикселей' : ''); fact('Файл', [String(detailImage.file).split('.').pop().toUpperCase(), L.formatBytes(detailImage.bytes)].filter(Boolean).join(' · ')); }
     setLink($('download-image'), visual ? detailImage.file : '', visual ? downloadName(detailImage, '.png') : '');
@@ -326,7 +367,7 @@
   function moveDetail(direction) { const index = filtered.findIndex(i => detailItem && i.key === detailItem.key); const next = filtered[index + direction]; if (next) showDetail(next.key); }
   $('detail-close').addEventListener('click', closeDetail);
   $('detail-prev').addEventListener('click', () => moveDetail(-1)); $('detail-next').addEventListener('click', () => moveDetail(1));
-  $('detail-dialog').addEventListener('close', () => { document.body.classList.remove('modal-open'); if (!ignoreClose) { state.item = ''; saveHash(); } if (opener && document.contains(opener)) opener.focus(); });
+  $('detail-dialog').addEventListener('close', () => { document.body.classList.remove('modal-open'); if (detailObjectUrl) { URL.revokeObjectURL(detailObjectUrl); detailObjectUrl = null; } if (!ignoreClose) { state.item = ''; saveHash(); } if (opener && document.contains(opener)) opener.focus(); });
   $('detail-dialog').addEventListener('click', event => { if (event.target !== $('detail-dialog')) return; const r = event.target.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeDetail(); });
   $('prompt-choice').addEventListener('change', event => setPrompt(data.promptMap.get(event.target.value)));
   $('copy-prompt').addEventListener('click', async () => toast(await copyText(selectedPrompt && selectedPrompt.text) ? 'Промпт скопирован' : 'Выделите и скопируйте текст промпта вручную'));
