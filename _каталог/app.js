@@ -12,15 +12,15 @@
   }
   const data = L.prepareCatalog(raw);
   const downloadIds = new Map([...data.images, ...data.prompts].map(item => [item.file, item.id]));
-  const remoteDiskCache = new Map();
   async function remoteDiskUrl(encodedPath) {
     const rel = decodeURIComponent(encodedPath);
     const path = '/' + rel;
-    if (!remoteDiskCache.has(path)) {
-      const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/a_HSmVrwqDeBdg',path});
-      remoteDiskCache.set(path, fetch(endpoint).then(r => { if (!r.ok) throw new Error('Yandex API ' + r.status); return r.json(); }).then(x => x.href));
-    }
-    return remoteDiskCache.get(path);
+    const endpoint = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?' + new URLSearchParams({public_key:'https://disk.yandex.ru/d/a_HSmVrwqDeBdg',path});
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error('Yandex API ' + response.status);
+    const result = await response.json();
+    if (!result.href) throw new Error('Yandex did not return a download link');
+    return result.href;
   }
   async function remoteDiskBlob(encodedPath) {
     const response = await fetch(await remoteDiskUrl(encodedPath));
@@ -77,14 +77,24 @@
           event.preventDefault();
           node.setAttribute('aria-busy', 'true');
           try {
-            // Yandex returns a fresh, short-lived downloader URL for this exact
-            // file. Navigate to it directly so the browser saves the attachment.
+            // Fetch through Yandex's CORS-enabled public link, then trigger a
+            // same-page blob download. Navigating to downloader.disk.yandex.ru
+            // is blocked by some browsers and webviews even for attachments.
             const downloadUrl = await remoteDiskUrl(path);
-            window.location.assign(downloadUrl);
+            const response = await fetch(downloadUrl);
+            if (!response.ok) throw new Error('Yandex download ' + response.status);
+            const objectUrl = URL.createObjectURL(await response.blob());
+            const download = document.createElement('a');
+            download.href = objectUrl;
+            download.download = filename || 'Файл';
+            download.hidden = true;
+            document.body.append(download);
+            download.click();
+            download.remove();
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
           } catch (error) {
-            // Keep the public viewer as a fallback if Yandex blocks the API call.
-            console.error('Yandex direct download unavailable; opening viewer:', error);
-            window.location.assign(viewerUrl);
+            console.error('Yandex direct download failed:', error);
+            toast('Не удалось скачать файл. Проверьте подключение и попробуйте ещё раз.');
           } finally {
             node.removeAttribute('aria-busy');
           }
