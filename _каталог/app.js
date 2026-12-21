@@ -27,6 +27,27 @@
     if (!response.ok) throw new Error('Yandex download ' + response.status);
     return response.blob();
   }
+  const yandexDownloadObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          yandexDownloadObserver.unobserve(entry.target);
+          prepareYandexDownload(entry.target, entry.target.dataset.yandexPath);
+        }
+      }, { rootMargin: '700px 0px' })
+    : null;
+  function prepareYandexDownload(node, path) {
+    if (node._yandexDownloadPromise) return node._yandexDownloadPromise;
+    node._yandexDownloadPromise = remoteDiskUrl(path).then(href => {
+      if (node.isConnected && node.dataset.yandexPath === path) {
+        node.href = href;
+        node.dataset.yandexReady = 'true';
+        node.removeAttribute('aria-busy');
+      }
+      return href;
+    });
+    return node._yandexDownloadPromise;
+  }
   const $ = id => document.getElementById(id);
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text != null) node.textContent = text; return node; };
   const format = n => Number(n || 0).toLocaleString('ru');
@@ -66,19 +87,32 @@
     if (!path) { node.removeAttribute('href'); return; }
     if (window.YANDEX_PUBLIC_CATALOG) {
       node.href = '#';
-      if (node.hasAttribute('download')) node.download = filename || 'Файл';
+      if (node.hasAttribute('download')) {
+        node.download = filename || 'Файл';
+        node.dataset.yandexPath = path;
+        node.setAttribute('aria-busy', 'true');
+        if (yandexDownloadObserver) yandexDownloadObserver.observe(node);
+        else prepareYandexDownload(node, path).catch(error => console.error('Yandex URL lookup failed:', error));
+        node.onclick = async event => {
+          if (node.dataset.yandexReady === 'true') return;
+          event.preventDefault();
+          const openTab = window.open('', '_blank');
+          try {
+            const href = await prepareYandexDownload(node, path);
+            if (openTab) openTab.location.href = href;
+            else window.location.href = href;
+          } catch (error) {
+            if (openTab) openTab.close();
+            console.error('Yandex catalog download failed:', error);
+            toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска'));
+          }
+        };
+        return;
+      }
       node.onclick = async event => {
         event.preventDefault();
-        const shouldOpen = !node.hasAttribute('download');
-        const openTab = shouldOpen ? window.open('', '_blank') : null;
+        const openTab = window.open('', '_blank');
         try {
-          if (!shouldOpen) {
-            // Yandex's signed URL is already served with Content-Disposition: attachment.
-            // Navigating to it lets the browser download directly, without a large Blob
-            // allocation or a delayed synthetic click that browsers may block.
-            window.location.href = await remoteDiskUrl(path);
-            return;
-          }
           const blob = await remoteDiskBlob(path);
           const objectUrl = URL.createObjectURL(blob);
           if (openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
