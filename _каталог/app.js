@@ -283,8 +283,8 @@
     open.addEventListener('click', () => showDetail(item.key, open));
     const body = el('div', 'card-body'); const kicker = el('p', 'card-kicker'); kicker.append(el('span', '', item.book || 'Без книги')); body.append(kicker);
     const title = el('h2', 'card-title'); const titleButton = el('button', '', item.title || 'Без названия'); titleButton.type = 'button'; titleButton.addEventListener('click', () => showDetail(item.key, titleButton)); title.append(titleButton); body.append(title);
-    body.append(el('p', 'card-reference', item.reference || ''));
     if (promptMode) {
+      body.append(el('p', 'card-reference', item.reference || ''));
       body.append(el('span', 'status-pill' + (image ? '' : ' pending'), image ? 'Есть картина' : 'Без изображения'));
       body.append(el('p', 'prompt-preview', item.text || 'Текст отсутствует'));
     }
