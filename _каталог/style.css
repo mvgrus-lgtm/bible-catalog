@@ -141,15 +141,15 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 /* Variant 1 — quiet editorial, composed like the approved desktop mockup. */
 @media(min-width:761px){
  body:not(.mobile-catalog){height:100dvh;display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:232px minmax(0,1fr);overflow:hidden;background:#f7f0e5}
- body:not(.mobile-catalog)>.page-header{grid-column:2;grid-row:1;max-width:none;width:100%;margin:0;padding:0 36px 12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto auto;gap:0;position:relative;isolation:isolate;border:0;background:#f8f0e3;overflow:visible}
- body:not(.mobile-catalog)>.page-header:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:133px;background:linear-gradient(90deg,#f8f0e3 0%,#f8f0e3e8 39%,#f8f0e388 68%,#f8f0e340 100%),url("миниатюры/000175.webp") center 47%/cover no-repeat}
+ body:not(.mobile-catalog)>.page-header{grid-column:2;grid-row:1;max-width:none;width:100%;margin:0;padding:0 36px 12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:0;position:relative;isolation:isolate;border:0;background:#f8f0e3;overflow:visible}
+ body:not(.mobile-catalog)>.page-header:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:133px;background:linear-gradient(90deg,#f8f0e3 0%,#f8f0e3e8 39%,#f8f0e388 68%,#f8f0e340 100%),url("дизайн/editorial-city.webp") center 47%/cover no-repeat}
  body:not(.mobile-catalog)>.page-header h1{align-self:center;grid-row:1;margin-top:27px;font:normal clamp(42px,4vw,62px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#123b2e}
- body:not(.mobile-catalog)>.page-header .section-nav{grid-row:2;align-self:end;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #aa8a51}
+ body:not(.mobile-catalog)>.page-header .section-nav{display:none}
  body:not(.mobile-catalog)>.page-header .section-nav button{min-height:43px;background:#f7eddd;border-color:#a78446;border-radius:9px;color:#172b22;font-size:17px}
  body:not(.mobile-catalog)>.page-header .section-nav button:hover,body:not(.mobile-catalog)>.page-header .section-nav button[aria-expanded="true"]{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
  body:not(.mobile-catalog)>.page-header .section-nav button span{display:none}
- body:not(.mobile-catalog)>.page-header .section-menu{grid-row:3;position:absolute;z-index:12;top:176px;left:36px;right:36px}
- body:not(.mobile-catalog)>.page-header .search-bar{grid-row:4;justify-self:end;align-self:end;width:min(440px,48%);max-width:none;min-height:36px;margin:0;border-color:#b8a983;background:#fffdf8d9}
+ body:not(.mobile-catalog)>.page-header .section-menu{position:absolute;z-index:12;top:176px;left:36px;right:36px}
+ body:not(.mobile-catalog)>.page-header .search-bar{grid-row:2;justify-self:end;align-self:end;width:min(440px,48%);max-width:none;min-height:36px;margin:0;border-color:#b8a983;background:#fffdf8d9}
  body:not(.mobile-catalog)>.page-header .search-bar input{height:36px;font-size:13px}
  body:not(.mobile-catalog)>.page-header>div[hidden]{display:none!important}
  body:not(.mobile-catalog)>.workspace{display:contents!important}
@@ -166,7 +166,7 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
  body:not(.mobile-catalog) .sidebar .book-button:hover,body:not(.mobile-catalog) .sidebar .catalog-branch>summary:hover{background:#29563e;color:#fff}
  body:not(.mobile-catalog) .sidebar .book-button.active,body:not(.mobile-catalog) .sidebar .catalog-branch>summary.selected-branch{background:#eee3c8;color:#173829}
  body:not(.mobile-catalog) .sidebar .catalog-branch>summary{color:#f8f1df}
- body:not(.mobile-catalog) .sidebar-foot{position:absolute;left:0;right:0;bottom:0;height:180px;display:flex;align-items:end;padding:18px 20px;background:linear-gradient(0deg,#0e332ce6 0%,#0e332c75 64%,transparent 100%),url("миниатюры/000175.webp") center 56%/cover no-repeat;color:#fff7e5;font:15px/1.35 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .sidebar-foot{position:absolute;left:0;right:0;bottom:0;height:180px;display:flex;align-items:end;padding:18px 20px;background:linear-gradient(0deg,#0e332ce6 0%,#0e332c75 64%,transparent 100%),url("дизайн/editorial-tree.webp") center 56%/cover no-repeat;color:#fff7e5;font:15px/1.35 Georgia,"Times New Roman",serif}
  body:not(.mobile-catalog) #results{grid-column:2;grid-row:2;width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 36px 32px;background:#f8f3e9}
  body:not(.mobile-catalog) .gallery-toolbar{position:static;background:transparent;border:0;padding:0 0 12px;margin:0 0 14px}
  body:not(.mobile-catalog) .catalog-context{display:flex;align-items:center;gap:12px;min-height:48px;margin:0 0 10px}
@@ -175,7 +175,7 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
  body:not(.mobile-catalog) .testament-shortcuts{display:flex;gap:8px;margin-left:12px}
  body:not(.mobile-catalog) .testament-shortcuts button{min-width:135px;min-height:36px;padding:6px 13px;border:1px solid #b9985e;border-radius:8px;background:#f6ecdb;color:#19382b;font:500 14px/1.2 Georgia,"Times New Roman",serif}
  body:not(.mobile-catalog) .testament-shortcuts button.active,body:not(.mobile-catalog) .testament-shortcuts button:hover{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
- body:not(.mobile-catalog) .gallery-toolbar .density-control{display:none}
+ body:not(.mobile-catalog) .gallery-toolbar .density-control{display:flex}
  body:not(.mobile-catalog) .gallery-toolbar .view-tabs{margin-left:auto}
  body:not(.mobile-catalog) .gallery-toolbar .result-count{font-size:12px}
  body:not(.mobile-catalog) .gallery-grid{gap:17px 16px}

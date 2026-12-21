@@ -504,7 +504,10 @@
     sectionButtons.forEach(item => item.setAttribute('aria-expanded', String(item.dataset.menuSection === 'bible')));
   });
   document.addEventListener('click', event => {
-    if (!sectionMenu.hidden && !event.target.closest('.section-nav') && !event.target.closest('#section-menu')) closeSectionMenu();
+    const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+    const insideMenu = sectionMenu.contains(event.target) || path.includes(sectionMenu);
+    const insideTestamentShortcuts = testamentShortcuts && (testamentShortcuts.contains(event.target) || path.includes(testamentShortcuts));
+    if (!sectionMenu.hidden && !event.target.closest('.section-nav') && !insideMenu && !insideTestamentShortcuts) closeSectionMenu();
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSectionMenu(); });
 
@@ -534,6 +537,15 @@
     if (testamentShortcuts) testamentShortcuts.hidden = true;
     closeSectionMenu();
     patch({ q: '', book: '', folder: '', theme: '', series: '', view: 'images' });
+  });
+  for (const homeLink of document.querySelectorAll('.sidebar-brand,.mobile-home-link')) homeLink.addEventListener('click', event => {
+    event.preventDefault();
+    $('book-search').value = '';
+    if (sectionHeading) sectionHeading.textContent = 'Каталог картин';
+    if (testamentShortcuts) testamentShortcuts.hidden = true;
+    closeSectionMenu();
+    patch({ q: '', book: '', folder: '', theme: '', series: '', view: 'images' });
+    $('results').scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('reset-all').addEventListener('click', () => { $('book-search').value = ''; patch({ ...L.DEFAULT_STATE, view: state.view }); });
   $('load-more').addEventListener('click', () => { limit += pageSize; renderGrid(); });

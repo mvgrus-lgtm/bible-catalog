@@ -76,14 +76,15 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
 .mobile-catalog .compact-header{position:relative;display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:0;padding:0;background:#f8f1e6;border:0}
 .mobile-brand{height:50px;display:flex;align-items:center;gap:11px;padding:0 15px;background:linear-gradient(100deg,#0d3528,#194632);color:#fff8e7;font:600 16px/1 Georgia,"Times New Roman",serif}
 .mobile-brand svg{width:36px;height:30px;flex:0 0 auto}
+.mobile-home-link{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;min-width:0}
 .mobile-brand #mobile-menu{margin-left:auto;border:0;background:transparent;color:#fff8e7;padding:5px;font-size:23px;line-height:1}
-.mobile-catalog .compact-header h1{display:flex;align-items:center;justify-content:center;width:100%;height:112px;padding:12px;text-align:center;font:normal 36px/1.05 Georgia,"Times New Roman",serif;color:#123b2e;background:linear-gradient(90deg,#fff8eee8,#fff8eeaa 48%,#fff8ee55),url("миниатюры/000175.webp") center 50%/cover no-repeat}
+.mobile-catalog .compact-header h1{display:flex;align-items:center;justify-content:center;width:100%;height:112px;padding:12px;text-align:center;font:normal 36px/1.05 Georgia,"Times New Roman",serif;color:#123b2e;background:linear-gradient(90deg,#fff8eee8,#fff8eeaa 48%,#fff8ee55),url("дизайн/editorial-city.webp") center 50%/cover no-repeat}
 .mobile-catalog .version-link{display:none}
 .mobile-catalog .compact-header .section-nav{order:initial;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:0 0 auto;gap:6px;margin:0 12px;padding:10px 0 11px;border-bottom:1px solid #aa8a51}
-.mobile-catalog .section-nav button{display:flex;align-items:center;justify-content:center;min-height:42px;padding:5px 4px;border:1px solid #a78446;border-radius:8px;background:#f7eddd;color:#172b22;font:600 11px/1.15 Georgia,"Times New Roman",serif;text-align:center}
+.mobile-catalog .section-nav button{display:flex;align-items:center;justify-content:center;min-height:42px;padding:5px 4px;border:1px solid #7d9c78;border-radius:8px;background:linear-gradient(145deg,#32684b,#1c4b36);color:#fff9e9;font:600 11px/1.15 Georgia,"Times New Roman",serif;text-align:center;box-shadow:0 2px 5px #12382826}
 .mobile-catalog .section-nav button span{display:none}
-.mobile-catalog .section-nav button:hover,.mobile-catalog .section-nav button[aria-expanded="true"]{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
-.mobile-catalog .section-menu{order:initial;position:absolute;z-index:18;left:12px;right:12px;top:201px;max-height:42dvh;padding:10px;border-color:#ccb985;border-radius:10px;background:#fffaf0;box-shadow:0 14px 36px #19251c36}
+.mobile-catalog .section-nav button:hover,.mobile-catalog .section-nav button:focus-visible,.mobile-catalog .section-nav button[aria-expanded="true"]{background:linear-gradient(#3a7655,#174b35);border-color:#d7bd7d;color:#fffdf6;box-shadow:0 3px 9px #12382840}
+.mobile-catalog .section-menu{order:initial;position:absolute;z-index:18;left:12px;right:12px;top:225px;max-height:42dvh;padding:10px;border-color:#ccb985;border-radius:10px;background:#fffaf0;box-shadow:0 14px 36px #19251c36}
 .mobile-catalog .section-book-list{grid-template-columns:1fr}
 .mobile-catalog .compact-header .search-bar{order:initial;flex:0 0 auto;width:auto;max-width:none;min-height:39px;margin:9px 12px 10px;padding:0 10px;border-color:#c6b794;border-radius:8px;background:#fffdf8}
 .mobile-catalog .compact-header .search-bar input{height:37px;font-size:13px}
@@ -106,7 +107,7 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
 .mobile-catalog .testament-shortcuts{display:flex;gap:5px;margin-left:auto}
 .mobile-catalog .testament-shortcuts button{min-height:30px;padding:4px 8px;border:1px solid #b9985e;border-radius:7px;background:#f6ecdb;color:#19382b;font:500 10px/1.15 Georgia,"Times New Roman",serif}
 .mobile-catalog .testament-shortcuts button.active,.mobile-catalog .testament-shortcuts button:hover{background:linear-gradient(#285b43,#173c2d);color:#fffdf6}
-.mobile-catalog .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mobile-catalog .gallery-grid{gap:10px}
 .mobile-catalog .card{border-color:#dfd6c3;border-radius:10px;background:#fffaf2}
 .mobile-catalog .card-body{align-items:center;text-align:center;padding:5px 6px 9px}
 .mobile-catalog .card-kicker{justify-content:center}
