@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <base href="./">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Картины Библии — каталог</title>
+  <link rel="stylesheet" href="_каталог/style.css?v=20261215-10">
+  <link rel="stylesheet" href="_каталог/mobile.css?v=20261215-17">
+</head>
+<body class="mobile-catalog">
+  <a class="skip-link" href="#results">Перейти к картинам</a>
+  <header class="page-header compact-header">
+    <button id="mobile-menu" type="button" aria-label="Открыть разделы" aria-expanded="false">☰ <span>Разделы</span></button><h1>Картины Библии</h1><a class="version-link" href="../Каталог Картины Библии — ПК.html">Версия для ПК</a>
+    <form id="search-form" class="search-bar" role="search">
+      <svg class="search-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <label class="sr-only" for="search">Поиск по коллекции</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Найти сюжет, имя или книгу…">
+      <button id="voice-search" type="button" class="voice-search" aria-label="Голосовой поиск" title="Голосовой поиск">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg>
+      </button>
+      <span id="voice-status" class="sr-only" role="status" aria-live="polite"></span>
+      <button id="clear-search" type="button" class="clear-search" aria-label="Очистить поиск" hidden>×</button>
+    </form>
+    <div hidden><span id="images-tab-count"></span><span id="prompts-tab-count"></span><span id="footer-stats"></span><span id="updated"></span><div id="collection-stats"></div></div>
+  </header>
+  <div class="workspace">
+    <aside id="mobile-sidebar" class="sidebar" aria-label="Разделы и книги"><div class="sidebar-heading"><button id="mobile-close" type="button" aria-label="Закрыть меню">×</button><h2>Разделы и книги</h2><button id="reset-sidebar" class="text-button" type="button" hidden>Сбросить</button></div><label class="sr-only" for="book-search">Найти раздел или книгу</label><input id="book-search" class="book-search" type="search" placeholder="Найти раздел или книгу…" autocomplete="off"><nav class="quick-sections" aria-label="Быстрый переход к разделам">
+<button type="button" data-section="Пророчества Библии">Пророчества</button>
+<button type="button" data-section="Библия">Библия</button>
+<button type="button" data-section="Библия/Старый Завет">Старый Завет</button>
+<button type="button" data-section="Библия/Новый Завет">Новый Завет</button>
+<button type="button" data-section="Великая борьба">Великая борьба</button>
+</nav><nav id="book-list" class="book-list"></nav></aside>
+    <main id="results" tabindex="-1">
+      <div class="gallery-toolbar">
+      <div class="select-control density-control"><label for="columns">Картин в строке</label><select id="columns"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      <div class="view-tabs" role="group" aria-label="Вид каталога"><button type="button" data-view="images" aria-pressed="true">Картины</button><button type="button" data-view="prompts" aria-pressed="false">Промпты</button></div>
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <div hidden><select id="theme"></select><select id="series"></select><select id="sort"><option value="number">По номеру</option><option value="title">По названию</option><option value="book">По книге Библии</option></select></div>
+      <div id="active-filters" class="active-filters" aria-label="Применённые фильтры"></div>
+      <div id="grid" class="gallery-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>Ничего не найдено</h2><p>Попробуйте другое имя, сюжет или номер. Можно убрать часть фильтров.</p><button id="reset-all" class="primary-button" type="button">Показать всю коллекцию</button></div>
+      <div class="load-more-wrap"><button id="load-more" type="button" class="secondary-button" hidden>Показать ещё</button><p id="shown-count" class="shown-count"></p></div>
+      <noscript><p>Для поиска и просмотра включите JavaScript. Оригиналы картин и тексты промптов доступны в папках этой коллекции.</p></noscript>
+    </main>
+  </div>
+  <footer class="page-footer"><p>Картины и промпты доступны для скачивания. Откройте любую карточку, чтобы увидеть картину, её промпт и ссылки на файлы.</p></footer>
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-position"></span><div class="dialog-navigation"><button id="detail-prev" type="button" class="icon-button" aria-label="Предыдущая карточка">←</button><button id="detail-next" type="button" class="icon-button" aria-label="Следующая карточка">→</button><button id="detail-close" type="button" class="icon-button close-button" aria-label="Закрыть просмотр">×</button></div></div><div class="dialog-layout"><div id="detail-visual" class="detail-visual"><img id="detail-image" alt=""><div id="detail-no-image" class="detail-no-image" hidden><span aria-hidden="true">П</span><p>Промпт подготовлен</p><small>Изображение для этого текста пока не добавлено.</small></div></div><section class="detail-info"><p id="detail-kicker" class="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-reference" class="detail-reference"></p><div id="detail-tags" class="detail-tags"></div><p id="detail-description" class="detail-description"></p><dl id="detail-facts" class="detail-facts"></dl><div id="detail-actions" class="detail-actions"><a id="download-image" class="primary-button" download>Скачать оригинал</a><a id="open-image" class="secondary-button" target="_blank" rel="noopener">Открыть оригинал ↗</a><button id="copy-path" class="text-button" type="button">Скопировать путь к файлу</button></div><div id="prompt-panel" class="prompt-panel"><div class="prompt-panel-heading"><h3>Промпт этой картины</h3><span id="prompt-state"></span></div><label class="sr-only" for="prompt-choice">Версия промпта</label><select id="prompt-choice" hidden></select><p id="prompt-note" class="prompt-note"></p><pre id="prompt-text" class="prompt-text" tabindex="0"></pre><div class="prompt-actions"><a id="download-prompt" class="secondary-button" download>Скачать промпт .txt</a><button id="copy-prompt" class="secondary-button" type="button">Копировать текст</button></div></div><p id="prompt-missing" class="prompt-missing" hidden>Точный промпт для этого оригинала не установлен. Связь не подменена похожим текстом.</p></section></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="_каталог/logic.js?v=20261215-15"></script>
+  <script src="_каталог/data.js?v=20261215-10"></script>
+  <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
+  <script src="_каталог/app.js?v=20261215-16"></script>
+<button id="mobile-backdrop" type="button" aria-label="Закрыть меню" hidden></button><script src="_каталог/mobile.js"></script>
+</body>
+</html>

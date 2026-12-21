@@ -1,0 +1,40 @@
+body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px;max-width:none}
+.mobile-catalog .compact-header h1{font-size:21px}
+.mobile-catalog .compact-header .search-bar{flex:1 0 100%;max-width:none;order:5}
+.mobile-catalog .version-link{margin-left:auto}
+#mobile-menu,#mobile-close{border:1px solid var(--line);background:var(--green-soft);border-radius:7px;padding:6px 9px;color:var(--green);font-weight:650}
+#mobile-close{font-size:21px;line-height:1;padding:4px 9px}
+.mobile-catalog .workspace{display:flex;flex-direction:column;max-width:none;padding:0 12px}
+.mobile-catalog #results{width:100%;flex:1;min-height:0}
+.mobile-catalog .sidebar{display:none;position:fixed;top:0;left:0;bottom:0;width:min(86vw,360px);height:100dvh;max-height:none;margin:0;padding:15px;background:var(--paper);z-index:21;border-right:1px solid var(--line)}
+.mobile-catalog.menu-open .sidebar{display:flex}
+.mobile-catalog .book-list{display:block;max-height:none;flex:1;overflow:auto}
+.mobile-catalog .book-button{width:100%;white-space:normal}
+.mobile-catalog .book-search{display:block}
+#mobile-backdrop{position:fixed;inset:0;background:#17251daa;border:0;z-index:20}
+.mobile-catalog .gallery-grid{grid-template-columns:repeat(var(--gallery-columns,2),minmax(0,1fr));gap:10px}
+.mobile-catalog .card-body{padding:9px}
+.mobile-catalog .card-title{font-size:13px}
+.mobile-catalog .gallery-toolbar{gap:5px}
+.mobile-catalog .detail-dialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}
+.mobile-catalog .dialog-layout{display:block;height:calc(100dvh - 66px);overflow:auto}
+.mobile-catalog .detail-visual{height:38dvh}
+.mobile-catalog .detail-info{overflow:visible;padding:16px}
+
+
+@media(max-width:540px){
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .gallery-grid{gap:5px}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card{border-radius:6px}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-body{padding:4px;min-width:0}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog :is(.card-kicker,.card-reference,.card-series,.card-size,.status-pill,.prompt-preview){display:none}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-title{font-size:10px;line-height:1.25;margin:0;min-width:0}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-title button{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  html:is([data-columns="4"],[data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer{margin-top:4px;padding-top:3px;gap:0;justify-content:center;font-size:9px}
+  html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer a{font-size:0}
+  html:is([data-columns="5"],[data-columns="6"]) .mobile-catalog .card-footer a::after{content:"↓";font-size:14px}
+}
+
+/* Показываем весь оригинал с сохранением его пропорций. */
+.mobile-catalog .detail-visual{display:flex;align-items:center;justify-content:center;height:auto;min-height:0;padding:8px;overflow:visible}
+.mobile-catalog .detail-visual img{display:block;width:100%;height:auto;max-width:100%;max-height:72dvh;object-fit:contain}
+.mobile-catalog .detail-visual img[hidden]{display:none}
