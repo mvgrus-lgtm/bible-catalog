@@ -87,7 +87,7 @@
           const objectUrl = URL.createObjectURL(blob);
           if (shouldOpen && openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
           else { if (openTab) openTab.close(); saveBlob(blob, filename || 'Файл'); }
-        } catch (_) { if (openTab) openTab.close(); toast('Не удалось получить файл с Яндекс.Диска.'); }
+        } catch (error) { if (openTab) openTab.close(); console.error('Yandex catalog download failed:', error); toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска')); }
       };
       return;
     }
