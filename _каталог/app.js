@@ -503,11 +503,13 @@
     sectionMenu.hidden = false;
     sectionButtons.forEach(item => item.setAttribute('aria-expanded', String(item.dataset.menuSection === 'bible')));
   });
-  document.addEventListener('click', event => {
+  document.addEventListener('pointerdown', event => {
+    const target = event.target instanceof Element ? event.target : null;
     const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
-    const insideMenu = sectionMenu.contains(event.target) || path.includes(sectionMenu);
-    const insideTestamentShortcuts = testamentShortcuts && (testamentShortcuts.contains(event.target) || path.includes(testamentShortcuts));
-    if (!sectionMenu.hidden && !event.target.closest('.section-nav') && !insideMenu && !insideTestamentShortcuts) closeSectionMenu();
+    const insideMenu = !!target && sectionMenu.contains(target) || path.includes(sectionMenu);
+    const insideNavigation = !!target && !!target.closest('.section-nav') || path.some(node => node instanceof Element && node.matches('.section-nav'));
+    const insideTestamentShortcuts = !!testamentShortcuts && (!!target && testamentShortcuts.contains(target) || path.includes(testamentShortcuts));
+    if (!sectionMenu.hidden && !insideNavigation && !insideMenu && !insideTestamentShortcuts) closeSectionMenu();
   });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSectionMenu(); });
 
