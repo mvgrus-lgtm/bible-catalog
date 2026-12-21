@@ -4,6 +4,14 @@
   <base href="./">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      if (params.get('view') !== 'desktop' && matchMedia('(max-width: 760px)').matches) {
+        location.replace('mobile.html' + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
   <link rel="stylesheet" href="_каталог/style.css?v=20261222-12">
