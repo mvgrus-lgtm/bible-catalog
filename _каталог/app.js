@@ -288,7 +288,9 @@
       body.append(el('span', 'status-pill' + (image ? '' : ' pending'), image ? 'Есть картина' : 'Без изображения'));
       body.append(el('p', 'prompt-preview', item.text || 'Текст отсутствует'));
     }
-    const footer = el('div', 'card-footer'); const link = el('a', 'download-button', promptMode ? 'Скачать промпт ↓' : 'Скачать ↓'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); footer.append(link);
+    const footer = el('div', 'card-footer');
+    const promptButton = el('button', 'prompt-button'); promptButton.type = 'button'; promptButton.textContent = 'Промпт'; promptButton.setAttribute('aria-label', 'Показать промпт: ' + (item.title || 'картина')); promptButton.addEventListener('click', () => showDetail(item.key, promptButton)); footer.append(promptButton);
+    const link = el('a', 'download-button'); link.setAttribute('download', ''); setLink(link, item.file, downloadName(item, promptMode ? '.txt' : '.png')); link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg><span>Скачать</span>'; footer.append(link);
     footer.append(el('span', 'card-size', promptMode ? ((item.image_keys || []).length ? format(item.image_keys.length) + ' изобр.' : 'Текст') : L.formatBytes(item.bytes)));
     body.append(footer); card.append(open, body); return card;
   }
@@ -302,6 +304,7 @@
     $('shown-count').textContent = filtered.length ? 'Показано ' + format(Math.min(limit, filtered.length)) + ' из ' + format(filtered.length) : '';
   }
   function render() {
+    document.body.classList.toggle('has-selection', Boolean(state.book || state.folder));
     $('search').value = state.q; $('clear-search').hidden = !state.q;
     $('theme').value = state.theme; $('series').value = state.series; $('sort').value = state.sort;
     for (const button of document.querySelectorAll('[data-view]')) button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
