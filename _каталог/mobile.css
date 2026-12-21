@@ -100,6 +100,12 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
 .mobile-catalog .gallery-toolbar .density-control{min-height:31px}
 .mobile-catalog .gallery-toolbar .view-tabs button{min-height:26px;padding:4px 9px}
 .mobile-catalog .gallery-toolbar .result-count{margin-left:auto}
+.mobile-catalog .catalog-context{display:flex;align-items:center;gap:7px;margin:0 0 7px;min-height:31px}
+.mobile-catalog .catalog-context>svg{width:25px;height:22px;fill:none;stroke:#755d2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.mobile-catalog .catalog-context h2{font:600 17px/1.2 Georgia,"Times New Roman",serif;color:#173b2e}
+.mobile-catalog .testament-shortcuts{display:flex;gap:5px;margin-left:auto}
+.mobile-catalog .testament-shortcuts button{min-height:30px;padding:4px 8px;border:1px solid #b9985e;border-radius:7px;background:#f6ecdb;color:#19382b;font:500 10px/1.15 Georgia,"Times New Roman",serif}
+.mobile-catalog .testament-shortcuts button.active,.mobile-catalog .testament-shortcuts button:hover{background:linear-gradient(#285b43,#173c2d);color:#fffdf6}
 .mobile-catalog .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mobile-catalog .card{border-color:#dfd6c3;border-radius:10px;background:#fffaf2}
 .mobile-catalog .card-body{align-items:center;text-align:center;padding:5px 6px 9px}

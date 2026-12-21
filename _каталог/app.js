@@ -435,12 +435,23 @@
   const sectionMenu = $('section-menu');
   const sectionButtons = [...document.querySelectorAll('[data-menu-section]')];
   const sectionLabels = { prophecies: 'Пророчества Библии', bible: 'Библия', conflict: 'Великая борьба' };
+  const sectionHeading = $('section-heading');
+  const testamentShortcuts = $('testament-shortcuts');
   function closeSectionMenu() {
     sectionMenu.hidden = true;
     sectionButtons.forEach(button => button.setAttribute('aria-expanded', 'false'));
   }
   function fillSectionMenu(section, testament = '') {
     sectionMenu.replaceChildren();
+    if (sectionHeading) sectionHeading.textContent = testament ? 'Библия · ' + testament : sectionLabels[section];
+    if (testamentShortcuts) {
+      testamentShortcuts.hidden = section !== 'bible';
+      testamentShortcuts.querySelectorAll('[data-testament-shortcut]').forEach(button => {
+        const active = button.dataset.testamentShortcut === testament;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
     const heading = el('div', 'section-menu-heading', testament ? 'Библия · ' + testament : sectionLabels[section]);
     sectionMenu.append(heading);
     if (section === 'bible' && !testament) {
@@ -484,6 +495,14 @@
     fillSectionMenu(section);
     sectionMenu.hidden = false;
   });
+  if (testamentShortcuts) testamentShortcuts.addEventListener('click', event => {
+    const button = event.target.closest('[data-testament-shortcut]');
+    if (!button) return;
+    fillSectionMenu('bible', button.dataset.testamentShortcut);
+    sectionMenu.dataset.section = 'bible';
+    sectionMenu.hidden = false;
+    sectionButtons.forEach(item => item.setAttribute('aria-expanded', String(item.dataset.menuSection === 'bible')));
+  });
   document.addEventListener('click', event => {
     if (!sectionMenu.hidden && !event.target.closest('.section-nav') && !event.target.closest('#section-menu')) closeSectionMenu();
   });
@@ -511,6 +530,9 @@
   const allCatalogButton = $('sidebar-all-catalog');
   if (allCatalogButton) allCatalogButton.addEventListener('click', () => {
     $('book-search').value = '';
+    if (sectionHeading) sectionHeading.textContent = 'Каталог картин';
+    if (testamentShortcuts) testamentShortcuts.hidden = true;
+    closeSectionMenu();
     patch({ q: '', book: '', folder: '', theme: '', series: '', view: 'images' });
   });
   $('reset-all').addEventListener('click', () => { $('book-search').value = ''; patch({ ...L.DEFAULT_STATE, view: state.view }); });

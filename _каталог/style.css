@@ -169,6 +169,12 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
  body:not(.mobile-catalog) .sidebar-foot{position:absolute;left:0;right:0;bottom:0;height:180px;display:flex;align-items:end;padding:18px 20px;background:linear-gradient(0deg,#0e332ce6 0%,#0e332c75 64%,transparent 100%),url("миниатюры/000175.webp") center 56%/cover no-repeat;color:#fff7e5;font:15px/1.35 Georgia,"Times New Roman",serif}
  body:not(.mobile-catalog) #results{grid-column:2;grid-row:2;width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 36px 32px;background:#f8f3e9}
  body:not(.mobile-catalog) .gallery-toolbar{position:static;background:transparent;border:0;padding:0 0 12px;margin:0 0 14px}
+ body:not(.mobile-catalog) .catalog-context{display:flex;align-items:center;gap:12px;min-height:48px;margin:0 0 10px}
+ body:not(.mobile-catalog) .catalog-context>svg{width:34px;height:30px;fill:none;stroke:#755d2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+ body:not(.mobile-catalog) .catalog-context h2{font:600 26px/1.15 Georgia,"Times New Roman",serif;color:#173b2e}
+ body:not(.mobile-catalog) .testament-shortcuts{display:flex;gap:8px;margin-left:12px}
+ body:not(.mobile-catalog) .testament-shortcuts button{min-width:135px;min-height:36px;padding:6px 13px;border:1px solid #b9985e;border-radius:8px;background:#f6ecdb;color:#19382b;font:500 14px/1.2 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .testament-shortcuts button.active,body:not(.mobile-catalog) .testament-shortcuts button:hover{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
  body:not(.mobile-catalog) .gallery-toolbar .density-control{display:none}
  body:not(.mobile-catalog) .gallery-toolbar .view-tabs{margin-left:auto}
  body:not(.mobile-catalog) .gallery-toolbar .result-count{font-size:12px}
