@@ -1,4 +1,3 @@
-body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px;max-width:none}
 .mobile-catalog .compact-header h1{font-size:21px}
 .mobile-catalog .compact-header .search-bar{flex:1 0 100%;max-width:none;order:5}
 .mobile-catalog .version-link{margin-left:auto}
@@ -68,7 +67,7 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
 
 /* Variant 1 — mobile follows the approved editorial composition. */
 .mobile-catalog{background:#f8f1e6}
-.mobile-catalog .compact-header{position:relative;display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:0;padding:0;background:#f8f1e6;border:0}
+.mobile-catalog .compact-header{position:relative;display:flex;flex:0 0 auto;flex-flow:column nowrap;max-width:none;align-items:stretch;gap:0;padding:0;background:#f8f1e6;border:0}
 .mobile-brand{height:50px;display:flex;align-items:center;gap:11px;padding:0 15px;position:relative;z-index:1;background:transparent;color:#123b2e;font:600 16px/1 Georgia,"Times New Roman",serif}
 .mobile-home-link svg {
   width: 36px;
@@ -214,4 +213,14 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
   max-height: 100%;
   width: 100%;
   height: 100%;
+}
+
+.mobile-catalog .compact-header {
+  --header-gutter: 12px;
+}
+.mobile-catalog .compact-header :is(.section-nav, .search-bar) {
+  align-self: center;
+  width: calc(100% - 2 * var(--header-gutter));
+  min-width: 0;
+  margin-inline: auto;
 }
