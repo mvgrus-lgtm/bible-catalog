@@ -259,3 +259,8 @@ body.mobile-catalog {
 .mobile-catalog .gallery-toolbar {
   position: relative;
 }
+
+/* On mobile, prompt actions are available inside the artwork viewer. */
+.mobile-catalog .card-footer .prompt-button {
+  display: none;
+}

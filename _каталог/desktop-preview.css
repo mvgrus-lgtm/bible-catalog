@@ -139,3 +139,7 @@ body:not(.mobile-catalog) .card-footer {
     overflow-wrap: anywhere;
   }
 }
+
+body:not(.mobile-catalog) .card-footer .prompt-button {
+  display: none;
+}
