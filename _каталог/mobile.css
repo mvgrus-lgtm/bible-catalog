@@ -224,3 +224,10 @@
   min-width: 0;
   margin-inline: auto;
 }
+
+.mobile-catalog:not(.has-selection) .catalog-context:not(:has(.testament-shortcuts:not([hidden]))) {
+  display: none;
+}
+.mobile-catalog .catalog-context > svg {
+  display: none;
+}
