@@ -231,3 +231,10 @@
 .mobile-catalog .catalog-context > svg {
   display: none;
 }
+
+.mobile-catalog .compact-header {
+  margin-top: calc(-1 * var(--header-offset, 0px));
+}
+.mobile-catalog #results {
+  overflow-anchor: none;
+}
