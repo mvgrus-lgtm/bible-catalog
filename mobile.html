@@ -4,16 +4,17 @@
   <base href="./">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://bible-catalog-download.8262hpnmzs.workers.dev" crossorigin>
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
   <link rel="stylesheet" href="_каталог/style.css?v=20261223-23">
-  <link rel="stylesheet" href="_каталог/mobile.css?v=20261222-25">
+  <link rel="stylesheet" href="_каталог/mobile.css?v=mobile-title-wrap">
 </head>
 <body class="mobile-catalog">
   <a class="skip-link" href="#results">Перейти к картинам</a>
   <header id="top" class="page-header compact-header">
-    <div class="mobile-brand"><a href="#top" class="mobile-home-link" aria-label="Картины Библии — в начало"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 7c8-3 14-1 20 4v25c-6-5-12-7-20-4zM44 7c-8-3-14-1-20 4v25c6-5 12-7 20-4zM24 11v25"/></svg><span>Картины Библии</span></a><button id="mobile-menu" type="button" aria-label="Открыть все книги и подразделы" aria-expanded="false">☰</button></div>
-    <h1>Картины Библии</h1><a class="version-link" href="index.html?view=desktop">Версия для ПК</a>
+    <div class="mobile-brand"><button id="mobile-menu" type="button" aria-label="Открыть все книги и подразделы" aria-expanded="false" aria-controls="mobile-sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a href="#top" class="mobile-home-link" aria-label="Картины Библии — в начало"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 7c8-3 14-1 20 4v25c-6-5-12-7-20-4zM44 7c-8-3-14-1-20 4v25c6-5 12-7 20-4zM24 11v25"/></svg><span>Картины Библии</span></a></div>
+    <h1 class="sr-only">Картины Библии</h1><a class="version-link" href="index.html?view=desktop">Версия для ПК</a>
     <nav class="section-nav" aria-label="Основные разделы">
       <button type="button" data-menu-section="prophecies" aria-expanded="false">Пророчества Библии <span aria-hidden="true">⌄</span></button>
       <button type="button" data-menu-section="bible" aria-expanded="false">Библия <span aria-hidden="true">⌄</span></button>
@@ -38,7 +39,6 @@
       <div class="catalog-context"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 7c8-3 14-1 20 4v25c-6-5-12-7-20-4zM44 7c-8-3-14-1-20 4v25c6-5 12-7 20-4zM24 11v25"/></svg><h2 id="section-heading">Каталог картин</h2><div id="testament-shortcuts" class="testament-shortcuts" hidden><button type="button" data-testament-shortcut="Старый Завет">Старый Завет</button><button type="button" data-testament-shortcut="Новый Завет">Новый Завет</button></div></div>
       <div class="gallery-toolbar">
       <div class="select-control density-control"><label for="columns">Картин в строке</label><select id="columns"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
-      <div class="view-tabs" role="group" aria-label="Вид каталога"><button type="button" data-view="images" aria-pressed="true">Картины</button><button type="button" data-view="prompts" aria-pressed="false">Промпты</button></div>
       <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
       </div>
       <div hidden><select id="theme"></select><select id="series"></select><select id="sort"><option value="number">По номеру</option><option value="title">По названию</option><option value="book">По книге Библии</option></select></div>
@@ -59,10 +59,10 @@
   <footer class="page-footer"><p>Картины и промпты доступны для скачивания. Откройте любую карточку, чтобы увидеть картину, её промпт и ссылки на файлы.</p></footer>
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-position"></span><div class="dialog-navigation"><button id="detail-prev" type="button" class="icon-button" aria-label="Предыдущая карточка">←</button><button id="detail-next" type="button" class="icon-button" aria-label="Следующая карточка">→</button><button id="detail-close" type="button" class="icon-button close-button" aria-label="Закрыть просмотр">×</button></div></div><div class="dialog-layout"><div id="detail-visual" class="detail-visual"><img id="detail-image" alt=""><div id="detail-no-image" class="detail-no-image" hidden><span aria-hidden="true">П</span><p>Промпт подготовлен</p><small>Изображение для этого текста пока не добавлено.</small></div></div><section class="detail-info"><p id="detail-kicker" class="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-reference" class="detail-reference"></p><div id="detail-tags" class="detail-tags"></div><p id="detail-description" class="detail-description"></p><dl id="detail-facts" class="detail-facts"></dl><div id="detail-actions" class="detail-actions"><a id="download-image" class="primary-button" download>Скачать оригинал</a><a id="open-image" class="secondary-button" target="_blank" rel="noopener">Открыть оригинал ↗</a><button id="copy-path" class="text-button" type="button">Скопировать путь к файлу</button></div><div id="prompt-panel" class="prompt-panel"><div class="prompt-panel-heading"><h3>Промпт этой картины</h3><span id="prompt-state"></span></div><label class="sr-only" for="prompt-choice">Версия промпта</label><select id="prompt-choice" hidden></select><p id="prompt-note" class="prompt-note"></p><pre id="prompt-text" class="prompt-text" tabindex="0"></pre><div class="prompt-actions"><a id="download-prompt" class="secondary-button" download>Скачать промпт .txt</a><button id="copy-prompt" class="secondary-button" type="button">Копировать текст</button></div></div><p id="prompt-missing" class="prompt-missing" hidden>Точный промпт для этого оригинала не установлен. Связь не подменена похожим текстом.</p></section></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script defer src="_каталог/logic.js?v=fast-1"></script>
+  <script defer src="_каталог/logic.js?v=startup-2"></script>
   <script defer src="_каталог/catalog-index.js?v=fast-1"></script>
   <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
-  <script defer src="_каталог/app.js?v=original-view-1"></script>
+  <script defer src="_каталог/app.js?v=gallery-scroll-1"></script>
 <button id="mobile-backdrop" type="button" aria-label="Закрыть меню" hidden></button><script defer src="_каталог/mobile.js"></script>
 </body>
 </html>

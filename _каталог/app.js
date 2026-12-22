@@ -107,7 +107,7 @@
     applyColumns(columnControl.value);
     try { localStorage.setItem(columnStorageKey, columnControl.value); } catch (_) {}
   });
-  const pageSize = 48;
+  const pageSize = mobileCatalog ? 24 : 48;
   let state = L.parseHash(location.hash);
   let limit = pageSize;
   let filtered = [];
@@ -182,7 +182,13 @@
     catch (_) { if (location.hash.slice(1) !== hash) location.hash = hash; }
   }
   function allItems() { return state.view === 'prompts' ? data.prompts : data.images; }
-  function patch(values) { state = { ...state, ...values, item: '' }; limit = pageSize; saveHash(); render(); }
+  function patch(values) {
+    state = { ...state, ...values, item: '' };
+    limit = pageSize;
+    saveHash();
+    render();
+    $('results').scrollTo({ top: 0, behavior: 'instant' });
+  }
   function stat(value, title) { const div = el('div', 'stat'); div.append(el('strong', '', format(value)), el('span', '', title)); return div; }
   $('collection-stats').append(stat(data.images.length, 'картин'), stat(data.prompts.length, 'промптов'), stat(BOOKS.filter(b => data.images.some(i => i.book === b.name)).length, 'книг и разделов'));
   $('images-tab-count').textContent = format(data.images.length);
@@ -205,7 +211,6 @@
   }
   function selectFolder(book, folder) {
     patch({ book, folder, q: '', theme: '', series: '', view: 'images' });
-    $('results').scrollTop = 0;
   }
   const expandedGroups = new Set();
   if (state.book) {
@@ -357,10 +362,12 @@
     footer.append(el('span', 'card-size', promptMode ? ((item.image_keys || []).length ? format(item.image_keys.length) + ' изобр.' : 'Текст') : L.formatBytes(item.bytes)));
     body.append(footer); card.append(open, body); return card;
   }
-  function renderGrid() {
-    const grid = $('grid'); grid.replaceChildren();
+  function renderGrid(append = false) {
+    const grid = $('grid');
+    const start = append ? grid.childElementCount : 0;
+    if (!append) grid.replaceChildren();
     const fragment = document.createDocumentFragment();
-    for (const item of filtered.slice(0, limit)) fragment.append(makeCard(item));
+    for (const item of filtered.slice(start, limit)) fragment.append(makeCard(item));
     grid.append(fragment); grid.removeAttribute('aria-busy'); $('empty-state').hidden = filtered.length > 0;
     $('load-more').hidden = limit >= filtered.length;
     $('load-more').textContent = 'Показать ещё ' + Math.min(pageSize, Math.max(0, filtered.length - limit));
@@ -376,7 +383,8 @@
     filtered = L.sortItems(L.filterItems(allItems(), state), state.sort, BOOKS.map(b => b.name));
     if (state.q.trim()) filtered.sort((a, b) => L.relevance(b, state.q) - L.relevance(a, state.q));
     $('result-count').textContent = (state.view === 'prompts' ? 'Промптов найдено: ' : 'Картин найдено: ') + format(filtered.length);
-    renderBooks(); renderChips(); renderGrid();
+    if (!mobileCatalog || $('book-list').childElementCount) renderBooks();
+    renderChips(); renderGrid();
     if (state.q.trim() && !filtered.length && !fullSearch) {
       $('result-count').textContent = 'Ищем в текстах промптов…';
       loadFullSearch().then(() => {
@@ -532,6 +540,7 @@
   $('search').addEventListener('input', event => { clearTimeout(searchTimer); const value = event.target.value; searchTimer = setTimeout(() => patch(value.trim() ? { q: value, book: '', folder: '', theme: '', series: '' } : { q: value }), 130); });
   $('clear-search').addEventListener('click', () => { patch({ q: '' }); $('search').focus(); });
   $('book-search').addEventListener('input', renderBooks);
+  $('mobile-menu')?.addEventListener('click', renderBooks);
   $('theme').addEventListener('change', event => patch({ theme: event.target.value })); $('series').addEventListener('change', event => patch({ series: event.target.value })); $('sort').addEventListener('change', event => patch({ sort: event.target.value }));
   for (const button of document.querySelectorAll('[data-view]')) button.addEventListener('click', () => patch({ view: button.dataset.view }));
   const sectionMenu = $('section-menu');
@@ -650,10 +659,9 @@
     if (testamentShortcuts) testamentShortcuts.hidden = true;
     closeSectionMenu();
     patch({ q: '', book: '', folder: '', theme: '', series: '', view: 'images' });
-    $('results').scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('reset-all').addEventListener('click', () => { $('book-search').value = ''; patch({ ...L.DEFAULT_STATE, view: state.view }); });
-  $('load-more').addEventListener('click', () => { limit += pageSize; renderGrid(); });
+  $('load-more').addEventListener('click', () => { limit += pageSize; renderGrid(true); });
 
   document.addEventListener('keydown', event => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);

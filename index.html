@@ -4,6 +4,7 @@
   <base href="./">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://bible-catalog-download.8262hpnmzs.workers.dev" crossorigin>
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
   <link rel="stylesheet" href="_каталог/style.css?v=20261223-24">
@@ -58,9 +59,9 @@
   <footer class="page-footer"><p>Картины и промпты доступны для скачивания. Откройте любую карточку, чтобы увидеть картину, её промпт и ссылки на файлы.</p></footer>
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-position"></span><div class="dialog-navigation"><button id="detail-prev" type="button" class="icon-button" aria-label="Предыдущая карточка">←</button><button id="detail-next" type="button" class="icon-button" aria-label="Следующая карточка">→</button><button id="detail-close" type="button" class="icon-button close-button" aria-label="Закрыть просмотр">×</button></div></div><div class="dialog-layout"><div id="detail-visual" class="detail-visual"><img id="detail-image" alt=""><div id="detail-no-image" class="detail-no-image" hidden><span aria-hidden="true">П</span><p>Промпт подготовлен</p><small>Изображение для этого текста пока не добавлено.</small></div></div><section class="detail-info"><p id="detail-kicker" class="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-reference" class="detail-reference"></p><div id="detail-tags" class="detail-tags"></div><p id="detail-description" class="detail-description"></p><dl id="detail-facts" class="detail-facts"></dl><div id="detail-actions" class="detail-actions"><a id="download-image" class="primary-button" download>Скачать оригинал</a><a id="open-image" class="secondary-button" target="_blank" rel="noopener">Открыть оригинал ↗</a><button id="copy-path" class="text-button" type="button">Скопировать путь к файлу</button></div><div id="prompt-panel" class="prompt-panel"><div class="prompt-panel-heading"><h3>Промпт этой картины</h3><span id="prompt-state"></span></div><label class="sr-only" for="prompt-choice">Версия промпта</label><select id="prompt-choice" hidden></select><p id="prompt-note" class="prompt-note"></p><pre id="prompt-text" class="prompt-text" tabindex="0"></pre><div class="prompt-actions"><a id="download-prompt" class="secondary-button" download>Скачать промпт .txt</a><button id="copy-prompt" class="secondary-button" type="button">Копировать текст</button></div></div><p id="prompt-missing" class="prompt-missing" hidden>Точный промпт для этого оригинала не установлен. Связь не подменена похожим текстом.</p></section></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script defer src="_каталог/logic.js?v=fast-1"></script>
+  <script defer src="_каталог/logic.js?v=startup-2"></script>
   <script defer src="_каталог/catalog-index.js?v=fast-1"></script>
   <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
-  <script defer src="_каталог/app.js?v=original-view-1"></script>
+  <script defer src="_каталог/app.js?v=gallery-scroll-1"></script>
 </body>
 </html>
