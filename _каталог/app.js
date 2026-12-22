@@ -10,9 +10,50 @@
     target.append(message);
     return;
   }
-  const data = L.prepareCatalog(raw);
+  let data = L.prepareCatalog(raw, false);
+  const chunks = window.catalogPromptChunks = Object.create(null);
+  const chunkRequests = new Map();
+  const chunkVersion = 'fast-1';
+  let fullSearch;
+
+  function loadChunk(id) {
+    if (!chunkRequests.has(id)) {
+      const request = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '_каталог/prompt-texts/' + id + '.js?v=' + chunkVersion;
+        script.onload = () => {
+          script.remove();
+          if (chunks[id]) resolve(chunks[id]);
+          else reject(new Error('Prompt chunk missing: ' + id));
+        };
+        script.onerror = () => { script.remove(); reject(new Error('Prompt chunk failed: ' + id)); };
+        document.head.append(script);
+      }).catch(error => {
+        chunkRequests.delete(id);
+        throw error;
+      });
+      chunkRequests.set(id, request);
+    }
+    return chunkRequests.get(id);
+  }
+
+  function loadFullSearch() {
+    if (!fullSearch) {
+      const ids = [...new Set(raw.prompts.map(prompt => prompt.text_chunk))];
+      fullSearch = (async () => {
+        for (let offset = 0; offset < ids.length; offset += 8) {
+          await Promise.all(ids.slice(offset, offset + 8).map(loadChunk));
+        }
+        const prompts = raw.prompts.map(prompt => ({
+          ...prompt, text: chunks[prompt.text_chunk]?.[prompt.key] || ''
+        }));
+        data = L.prepareCatalog({ ...raw, prompts });
+      })().catch(error => { fullSearch = null; throw error; });
+    }
+    return fullSearch;
+  }
   const downloadIds = new Map([...data.images, ...data.prompts].map(item => [item.file, item.id]));
-  const downloadWorkerReady = 'serviceWorker' in navigator
+  const downloadWorkerReady = !window.YANDEX_PUBLIC_CATALOG && 'serviceWorker' in navigator
     ? navigator.serviceWorker.register('./download-worker.js', {scope:'./'}).then(() => navigator.serviceWorker.ready).then(registration => {
         // Make the worker control this page before the user clicks a download.
         // Otherwise the async first-click fallback loses the browser's user gesture.
@@ -92,19 +133,15 @@
         downloadUrl.searchParams.set('path', '/' + decodeURIComponent(path));
         downloadUrl.searchParams.set('filename', filename || 'Файл');
         node.href = downloadUrl.href;
+        node.onclick = () => toast('Запрос на скачивание отправлен');
         node.download = filename || 'Файл';
         return;
       }
-      node.href = '#';
-      node.onclick = async event => {
-        event.preventDefault();
-        const openTab = window.open('', '_blank');
-        try {
-          const blob = await remoteDiskBlob(path);
-          const objectUrl = URL.createObjectURL(blob);
-          if (openTab) { openTab.location.href = objectUrl; setTimeout(() => URL.revokeObjectURL(objectUrl), 60000); }
-        } catch (error) { if (openTab) openTab.close(); console.error('Yandex catalog download failed:', error); toast('Скачивание не удалось: ' + (error && error.message ? error.message : 'ошибка Яндекс.Диска')); }
-      };
+      const viewer = new URL('original.html', document.baseURI);
+      viewer.searchParams.set('path', '/' + decodeURIComponent(path));
+      viewer.searchParams.set('title', filename || 'Оригинал картины');
+      node.href = viewer.href;
+      node.onclick = null;
       return;
     }
     node.href = path;
@@ -168,7 +205,7 @@
   }
   function selectFolder(book, folder) {
     patch({ book, folder, q: '', theme: '', series: '', view: 'images' });
-    document.getElementById('results').scrollIntoView({ block: 'start' });
+    $('results').scrollTop = 0;
   }
   const expandedGroups = new Set();
   if (state.book) {
@@ -192,9 +229,16 @@
     }
   }
   function renderBooks() {
-    const counts = L.bookCounts(allItems(), { ...state, folder: '' });
     const search = L.normalize($('book-search').value);
-    const list = $('book-list'); list.replaceChildren();
+    const list = $('book-list');
+    const menuKey = JSON.stringify([state.view, state.q, state.theme, state.series, search]);
+    if (list.dataset.renderKey === menuKey) {
+      updateBookSelection(list);
+      return;
+    }
+    const counts = L.bookCounts(allItems(), { ...state, folder: '' });
+    const scrollTop = list.scrollTop;
+    list.replaceChildren();
     function makeBranch(label, key, parent, selected, onSelect) {
       const details = el('details', 'catalog-branch');
       details.dataset.branchKey = key;
@@ -219,9 +263,10 @@
       const key = 'book:' + book.name;
       if (!tree.size) {
         const button = bookButton(book.name, counts[book.name] || 0, state.book === book.name && !state.folder);
+        button.dataset.bookKey = book.name;
         button.firstChild.textContent = name; parent.append(button); return;
       }
-      const children = makeBranch(name, key, parent, state.book === book.name && !state.folder, () => {
+      const children = makeBranch(name, key, parent, state.book === book.name, () => {
         selectFolder(book.name, '');
       });
       const nodes = new Map([['', children]]);
@@ -237,6 +282,8 @@
         } else {
           const button = el('button', 'book-button' + (state.book === book.name && state.folder === path ? ' active' : ''), label);
           button.type = 'button';
+          button.dataset.bookKey = book.name;
+          button.dataset.folderKey = path;
           button.addEventListener('click', () => selectFolder(book.name, path));
           dest.append(button);
         }
@@ -260,6 +307,23 @@
           subset.forEach(book => addBook(book, sub));
         }
       } else entries.forEach(book => addBook(book, children));
+    }
+    list.dataset.renderKey = menuKey;
+    updateBookSelection(list);
+    list.scrollTop = scrollTop;
+  }
+  function updateBookSelection(list) {
+    const bookKey = state.book ? 'book:' + state.book : '';
+    const folderKey = bookKey && state.folder ? bookKey + '/' + state.folder : '';
+    for (const details of list.querySelectorAll('details[data-branch-key]')) {
+      const key = details.dataset.branchKey;
+      details.open = Boolean($('book-search').value.trim() || expandedGroups.has(key));
+      details.firstElementChild.classList.toggle('selected-branch', key === bookKey || key === folderKey);
+    }
+    for (const button of list.querySelectorAll('button[data-book-key]')) {
+      const active = button.dataset.bookKey === state.book && (button.dataset.folderKey || '') === state.folder;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
     }
     $('reset-sidebar').hidden = !state.book;
   }
@@ -285,7 +349,7 @@
     if (promptMode) {
       body.append(el('p', 'card-reference', item.reference || ''));
       body.append(el('span', 'status-pill' + (image ? '' : ' pending'), image ? 'Есть картина' : 'Без изображения'));
-      body.append(el('p', 'prompt-preview', item.text || 'Текст отсутствует'));
+      body.append(el('p', 'prompt-preview', item.excerpt || item.text || 'Текст отсутствует'));
     }
     const footer = el('div', 'card-footer');
     const promptButton = el('button', 'prompt-button'); promptButton.type = 'button'; promptButton.textContent = 'Промпт'; promptButton.setAttribute('aria-label', 'Показать промпт: ' + (item.title || 'картина')); promptButton.addEventListener('click', () => showDetail(item.key, promptButton)); footer.append(promptButton);
@@ -297,12 +361,14 @@
     const grid = $('grid'); grid.replaceChildren();
     const fragment = document.createDocumentFragment();
     for (const item of filtered.slice(0, limit)) fragment.append(makeCard(item));
-    grid.append(fragment); $('empty-state').hidden = filtered.length > 0;
+    grid.append(fragment); grid.removeAttribute('aria-busy'); $('empty-state').hidden = filtered.length > 0;
     $('load-more').hidden = limit >= filtered.length;
     $('load-more').textContent = 'Показать ещё ' + Math.min(pageSize, Math.max(0, filtered.length - limit));
     $('shown-count').textContent = filtered.length ? 'Показано ' + format(Math.min(limit, filtered.length)) + ' из ' + format(filtered.length) : '';
   }
+  let renderVersion = 0;
   function render() {
+    const version = ++renderVersion;
     document.body.classList.toggle('has-selection', Boolean(state.book || state.folder));
     $('search').value = state.q; $('clear-search').hidden = !state.q;
     $('theme').value = state.theme; $('series').value = state.series; $('sort').value = state.sort;
@@ -311,6 +377,19 @@
     if (state.q.trim()) filtered.sort((a, b) => L.relevance(b, state.q) - L.relevance(a, state.q));
     $('result-count').textContent = (state.view === 'prompts' ? 'Промптов найдено: ' : 'Картин найдено: ') + format(filtered.length);
     renderBooks(); renderChips(); renderGrid();
+    if (state.q.trim() && !filtered.length && !fullSearch) {
+      $('result-count').textContent = 'Ищем в текстах промптов…';
+      loadFullSearch().then(() => {
+        if (state.q.trim()) {
+          delete $('book-list').dataset.renderKey;
+          render();
+        }
+      }).catch(() => {
+        if (version === renderVersion) {
+          $('result-count').textContent = 'Не удалось загрузить поиск по промптам';
+        }
+      });
+    }
   }
   function toast(message) { clearTimeout(toastTimer); $('toast').textContent = message; $('toast').hidden = false; toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2300); }
   async function copyText(text) {
@@ -325,7 +404,17 @@
     $('prompt-panel').hidden = !prompt;
     $('prompt-missing').hidden = Boolean(prompt);
     if (!prompt) return;
-    $('prompt-text').textContent = prompt.text || '';
+    $('prompt-text').textContent = prompt.text || 'Загрузка текста…';
+    if (typeof prompt.text !== 'string') {
+      loadChunk(prompt.text_chunk).then(texts => {
+        prompt.text = texts[prompt.key] || '';
+        if (selectedPrompt !== prompt) return;
+        $('prompt-text').textContent = prompt.text;
+        $('copy-prompt').disabled = !prompt.text;
+      }).catch(() => {
+        if (selectedPrompt === prompt) $('prompt-text').textContent = 'Не удалось загрузить текст. Откройте карточку ещё раз.';
+      });
+    }
     const sceneOnly = detailImage && detailImage.prompt_status === 'scene_only';
     $('prompt-note').textContent = [sceneOnly ? 'Промпт сюжета; точный текст правки для этой версии не сохранён.' : '', prompt.source_note || ''].filter(Boolean).join(' ');
     $('prompt-state').textContent = sceneOnly ? 'Промпт сюжета' : prompt.confidence === 'unknown' ? 'Связь требует уточнения' : '';
@@ -356,7 +445,7 @@
         }
       };
       imageNode.dataset.thumbFallback = 'false';
-      imageNode.src = window.YANDEX_PUBLIC_CATALOG ? '' : detailImage.file;
+      imageNode.src = window.YANDEX_PUBLIC_CATALOG ? detailImage.thumb || '' : detailImage.file;
       imageNode.alt = detailImage.title || detailItem.title;
       if (window.YANDEX_PUBLIC_CATALOG) {
         const requestedFile = detailImage.file;
@@ -375,7 +464,7 @@
     $('detail-facts').replaceChildren(); fact('Серия', detailItem.series);
     if (visual) { fact('Размер', detailImage.width && detailImage.height ? detailImage.width + ' × ' + detailImage.height + ' пикселей' : ''); fact('Файл', [String(detailImage.file).split('.').pop().toUpperCase(), L.formatBytes(detailImage.bytes)].filter(Boolean).join(' · ')); }
     setLink($('download-image'), visual ? detailImage.file : '', visual ? downloadName(detailImage, '.png') : '');
-    setLink($('open-image'), visual ? detailImage.file : '');
+    setLink($('open-image'), visual ? detailImage.file : '', visual ? detailImage.title : '');
 
     $('copy-path').hidden = !visual;
     const prompts = isPrompt ? [detailItem] : (detailItem.prompt_keys || []).map(k => data.promptMap.get(k)).filter(Boolean);
@@ -555,6 +644,7 @@
   });
   for (const homeLink of document.querySelectorAll('.sidebar-brand,.mobile-home-link')) homeLink.addEventListener('click', event => {
     event.preventDefault();
+    expandedGroups.clear();
     $('book-search').value = '';
     if (sectionHeading) sectionHeading.textContent = 'Каталог картин';
     if (testamentShortcuts) testamentShortcuts.hidden = true;

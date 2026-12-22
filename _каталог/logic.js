@@ -29,13 +29,13 @@
     const context = normalize([item.book, item.folder, item.description].join(' '));
     return terms.reduce((n, w) => n + (wordMatches(w, title) ? 5 : wordMatches(w, context) ? 2 : 0), 0);
   }
-  function prepareCatalog(data) {
+  function prepareCatalog(data, fullText = true) {
     const promptMap = new Map((data.prompts || []).map(p => [p.key, p]));
     const images = (data.images || []).map(item => {
       const linked = (item.prompt_keys || []).map(k => promptMap.get(k)).filter(Boolean);
-      return { ...item, tags: item.tags || [], _metaSearch: normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.description].join(' ')), _search: normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.series, item.description, ...(item.tags || []), ...linked.map(p => p.text)].join(' ')) };
+      return { ...item, tags: item.tags || [], _metaSearch: normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.description].join(' ')), _search: fullText ? normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.series, item.description, ...(item.tags || []), ...(fullText ? linked.map(p => p.text) : [])].join(' ')) : '' };
     });
-    const prompts = (data.prompts || []).map(item => ({ ...item, tags: item.tags || [], _metaSearch: normalize([item.download_name, item.title, item.book, item.folder, item.reference].join(' ')), _search: normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.series, item.text, ...(item.tags || [])].join(' ')) }));
+    const prompts = (data.prompts || []).map(item => ({ ...item, tags: item.tags || [], _metaSearch: normalize([item.download_name, item.title, item.book, item.folder, item.reference].join(' ')), _search: fullText ? normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.series, item.text, ...(item.tags || [])].join(' ')) : '' }));
     return { ...data, images, prompts, promptMap: new Map(prompts.map(p => [p.key, p])), imageMap: new Map(images.map(p => [p.key, p])) };
   }
   function matches(item, state, options) {
@@ -44,12 +44,14 @@
     if (!opts.ignoreBook && state.folder && !(item.folder || '').split('/').reduce((a, part, i) => a || (item.folder.split('/').slice(0, i + 1).join('/') === state.folder), false)) return false;
     if (state.series && item.series !== state.series) return false;
     if (state.theme && !(item.tags || []).includes(state.theme)) return false;
+    const terms = opts.terms || words(state.q);
+    if (!terms.length) return true;
     const haystack = (opts.metadataOnly ? item._metaSearch : item._search) || normalize([item.download_name, item.title, item.book, item.folder, item.reference, item.series, item.description, item.text, ...(item.tags || [])].join(' '));
-    return words(state.q).every(word => wordMatches(word, haystack));
+    return terms.every(word => wordMatches(word, haystack));
   }
   function filterItems(items, state, options) {
-    const opts = options || {};
-    if (words(state.q).length) {
+    const opts = { ...options, terms: words(state.q) };
+    if (opts.terms.length) {
       const focused = items.filter(item => matches(item, state, { ...opts, metadataOnly: true }));
       if (focused.length) return focused;
     }

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Картины Библии — каталог</title>
-  <link rel="stylesheet" href="_каталог/style.css?v=20261223-24">
+  <link rel="stylesheet" href="_каталог/style.css?v=20261223-23">
   <link rel="stylesheet" href="_каталог/mobile.css?v=20261222-25">
 </head>
 <body class="mobile-catalog">
@@ -43,7 +43,14 @@
       </div>
       <div hidden><select id="theme"></select><select id="series"></select><select id="sort"><option value="number">По номеру</option><option value="title">По названию</option><option value="book">По книге Библии</option></select></div>
       <div id="active-filters" class="active-filters" aria-label="Применённые фильтры"></div>
-      <div id="grid" class="gallery-grid"></div>
+      <div id="grid" class="gallery-grid" aria-busy="true">
+        <article class="card"><div class="card-open"><img src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000001.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Четверо пленных выбирают верность</p></div></article>
+        <article class="card"><div class="card-open"><img src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000002.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Познание снов среди придворных наук</p></div></article>
+        <article class="card"><div class="card-open"><img src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000003.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Истукан стоит в пугающем блеске</p></div></article>
+        <article class="card"><div class="card-open"><img loading="lazy" src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000004.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Камень отделяется без человеческой руки</p></div></article>
+        <article class="card"><div class="card-open"><img loading="lazy" src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000005.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Камень ударяет в смешанные стопы</p></div></article>
+        <article class="card"><div class="card-open"><img loading="lazy" src="_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3/%D0%BC%D0%B8%D0%BD%D0%B8%D0%B0%D1%82%D1%8E%D1%80%D1%8B/000006.webp?v=20261222-14" alt=""></div><div class="card-body"><p class="card-title">Все металлы рушатся вместе</p></div></article>
+      </div>
       <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">⌕</span><h2>Ничего не найдено</h2><p>Попробуйте другое имя, сюжет или номер. Можно убрать часть фильтров.</p><button id="reset-all" class="primary-button" type="button">Показать всю коллекцию</button></div>
       <div class="load-more-wrap"><button id="load-more" type="button" class="secondary-button" hidden>Показать ещё</button><p id="shown-count" class="shown-count"></p></div>
       <noscript><p>Для поиска и просмотра включите JavaScript. Оригиналы картин и тексты промптов доступны в папках этой коллекции.</p></noscript>
@@ -52,10 +59,10 @@
   <footer class="page-footer"><p>Картины и промпты доступны для скачивания. Откройте любую карточку, чтобы увидеть картину, её промпт и ссылки на файлы.</p></footer>
   <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span id="detail-position"></span><div class="dialog-navigation"><button id="detail-prev" type="button" class="icon-button" aria-label="Предыдущая карточка">←</button><button id="detail-next" type="button" class="icon-button" aria-label="Следующая карточка">→</button><button id="detail-close" type="button" class="icon-button close-button" aria-label="Закрыть просмотр">×</button></div></div><div class="dialog-layout"><div id="detail-visual" class="detail-visual"><img id="detail-image" alt=""><div id="detail-no-image" class="detail-no-image" hidden><span aria-hidden="true">П</span><p>Промпт подготовлен</p><small>Изображение для этого текста пока не добавлено.</small></div></div><section class="detail-info"><p id="detail-kicker" class="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-reference" class="detail-reference"></p><div id="detail-tags" class="detail-tags"></div><p id="detail-description" class="detail-description"></p><dl id="detail-facts" class="detail-facts"></dl><div id="detail-actions" class="detail-actions"><a id="download-image" class="primary-button" download>Скачать оригинал</a><a id="open-image" class="secondary-button" target="_blank" rel="noopener">Открыть оригинал ↗</a><button id="copy-path" class="text-button" type="button">Скопировать путь к файлу</button></div><div id="prompt-panel" class="prompt-panel"><div class="prompt-panel-heading"><h3>Промпт этой картины</h3><span id="prompt-state"></span></div><label class="sr-only" for="prompt-choice">Версия промпта</label><select id="prompt-choice" hidden></select><p id="prompt-note" class="prompt-note"></p><pre id="prompt-text" class="prompt-text" tabindex="0"></pre><div class="prompt-actions"><a id="download-prompt" class="secondary-button" download>Скачать промпт .txt</a><button id="copy-prompt" class="secondary-button" type="button">Копировать текст</button></div></div><p id="prompt-missing" class="prompt-missing" hidden>Точный промпт для этого оригинала не установлен. Связь не подменена похожим текстом.</p></section></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="_каталог/logic.js?v=20261215-15"></script>
-  <script src="_каталог/data.js?v=20261215-10"></script>
+  <script defer src="_каталог/logic.js?v=fast-1"></script>
+  <script defer src="_каталог/catalog-index.js?v=fast-1"></script>
   <script>window.YANDEX_PUBLIC_CATALOG=true;</script>
-  <script src="_каталог/app.js?v=20261222-24"></script>
-<button id="mobile-backdrop" type="button" aria-label="Закрыть меню" hidden></button><script src="_каталог/mobile.js"></script>
+  <script defer src="_каталог/app.js?v=original-view-1"></script>
+<button id="mobile-backdrop" type="button" aria-label="Закрыть меню" hidden></button><script defer src="_каталог/mobile.js"></script>
 </body>
 </html>

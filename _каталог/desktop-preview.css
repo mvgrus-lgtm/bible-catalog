@@ -1,0 +1,141 @@
+/* Variant 1 — quiet editorial, composed like the approved desktop mockup. */
+ body:not(.mobile-catalog){height:100dvh;display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:232px minmax(0,1fr);overflow:hidden;background:#f8f0e3}
+ body:not(.mobile-catalog):before{content:"";position:fixed;z-index:0;top:0;left:244px;right:0;height:310px;background:url("дизайн/editorial-city.webp") center 43%/cover no-repeat;filter:saturate(.78);mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(180deg,#000 0 55%,transparent 100%);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#000 21%),linear-gradient(180deg,#000 0 55%,transparent 100%);-webkit-mask-composite:source-in}
+ body:not(.mobile-catalog)>.page-header{grid-column:2;grid-row:1;max-width:none;width:100%;margin:0;padding:0 36px 12px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:0;position:relative;z-index:1;border:0;background:transparent;overflow:visible}
+ body:not(.mobile-catalog)>.page-header:not(.has-selection) h1{color:#123b2e}
+ body:not(.mobile-catalog)>.page-header h1{display:none}
+ body:not(.mobile-catalog)>.page-header .section-nav{display:none}
+ body:not(.mobile-catalog)>.page-header .section-nav button{min-height:43px;background:#f7eddd;border-color:#a78446;border-radius:9px;color:#172b22;font-size:17px}
+ body:not(.mobile-catalog)>.page-header .section-nav button:hover,body:not(.mobile-catalog)>.page-header .section-nav button[aria-expanded="true"]{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
+ body:not(.mobile-catalog)>.page-header .section-nav button span{display:none}
+ body:not(.mobile-catalog)>.page-header .section-menu{position:absolute;z-index:12;top:176px;left:36px;right:36px}
+ body:not(.mobile-catalog)>.page-header .search-bar{grid-row:2;justify-self:end;align-self:end;width:min(440px,48%);max-width:none;min-height:36px;margin:0;border-color:#b8a983;background:#fffdf8d9}
+ body:not(.mobile-catalog)>.page-header .search-bar input{height:36px;font-size:13px}
+ body:not(.mobile-catalog)>.page-header>div[hidden]{display:none!important}
+ body:not(.mobile-catalog)>.workspace{display:contents!important}
+ body:not(.mobile-catalog) .sidebar{grid-column:1;grid-row:1/3;position:relative;z-index:2;width:244px;height:100dvh;max-height:none;min-height:0;margin:0;padding:24px 12px 0;border:0;border-right:1px solid #bba879;overflow:hidden;background:linear-gradient(180deg,#0d3528,#183e2e 65%,#123629);color:#f9f2df}
+ body:not(.mobile-catalog) .sidebar:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:url("дизайн/editorial-tree-cutout.png") center bottom/100% auto no-repeat;filter:saturate(.84) brightness(.86)}
+body:not(.mobile-catalog) .sidebar::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: calc(var(--sidebar-width, 244px) * 1.8);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(168 187 182 / 0) 0%,
+    rgb(168 187 182 / .03) 12%,
+    rgb(168 187 182 / .12) 24%,
+    rgb(168 187 182 / .28) 36%,
+    rgb(168 187 182 / .48) 46%,
+    rgb(173 194 202 / .65) 54%,
+    rgb(173 194 202 / .72) 59%,
+    rgb(180 194 186 / .73) 64%,
+    rgb(180 194 186 / .54) 74%,
+    rgb(180 194 186 / 0) 93%
+  );
+}
+ body:not(.mobile-catalog) .sidebar:after{background:url("дизайн/editorial-tree-cutout.png") center bottom/100% auto no-repeat;}
+ body:not(.mobile-catalog) .sidebar> :not(.sidebar-foot){position:relative;z-index:1}
+ body:not(.mobile-catalog) .sidebar-brand{display:flex;flex-direction:column;align-items:center;gap:9px;padding:5px 10px 20px;margin-bottom:14px;border-bottom:1px solid #b49a60;text-align:center;color:#fff9e9;font:600 27px/1.12 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .sidebar-all-catalog{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;margin:0 0 16px;padding:7px 12px;border:1px solid #e3d3ad;border-radius:7px;background:#eee3c8;color:#173829;text-align:left;font:600 14px/1.2 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .sidebar-all-catalog span{font-size:19px;line-height:1}
+ .sidebar-brand svg,.mobile-brand svg{width:58px;height:46px;fill:none;stroke:#d8bd7c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ body:not(.mobile-catalog) .sidebar-heading{margin:0 6px 8px}
+ body:not(.mobile-catalog) .sidebar-heading h2{color:#f5edda;font-size:13px}
+ body:not(.mobile-catalog) .sidebar .book-search,body:not(.mobile-catalog) .sidebar-heading{display:none}
+ body:not(.mobile-catalog) .sidebar .book-list{overflow-y:auto;scrollbar-color:#9b895c #153a2c}
+ body:not(.mobile-catalog) .sidebar .book-button{margin:2px 0;padding:8px 8px;color:#f5eedc;font-size:13px;font-weight:500}
+ body:not(.mobile-catalog) .sidebar .book-button:hover,body:not(.mobile-catalog) .sidebar .catalog-branch>summary:hover{background:#29563e;color:#fff}
+ body:not(.mobile-catalog) .sidebar .book-button.active,body:not(.mobile-catalog) .sidebar .catalog-branch>summary.selected-branch{background:#eee3c8;color:#173829}
+ body:not(.mobile-catalog) .sidebar .catalog-branch>summary{color:#f8f1df}
+ body:not(.mobile-catalog) .sidebar-foot{position:absolute;z-index:0;pointer-events:none;isolation:isolate;left:0;right:0;bottom:0;height:360px;display:flex;align-items:end;padding:18px 20px;background:transparent;color:#fff7e5;font:15px/1.35 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .sidebar-foot>span{position:relative;z-index:2}
+ body:not(.mobile-catalog) .sidebar .catalog-branch[open]>.branch-children{position:relative;z-index:3;margin:3px 0 7px 5px;padding:5px 5px 5px 10px;border-left-color:#d0bd87;border-radius:8px;background:#123629}
+ body:not(.mobile-catalog) .sidebar .catalog-branch[open]>summary:not(.selected-branch){position:relative;z-index:3;border-radius:8px;background:#123629}
+ body:not(.mobile-catalog) #results{grid-column:2;grid-row:2;position:relative;z-index:1;width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 36px 32px;background:transparent}
+ body:not(.mobile-catalog) .gallery-toolbar{position:static;background:transparent;border:0;padding:0 0 12px;margin:0 0 14px}
+ body:not(.mobile-catalog) .catalog-context{display:flex;align-items:center;gap:12px;min-height:40px;margin:0 0 5px}
+ body:not(.mobile-catalog) .catalog-context>svg{width:34px;height:30px;fill:none;stroke:#755d2e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+ body:not(.mobile-catalog) .catalog-context h2{font:600 26px/1.15 Georgia,"Times New Roman",serif;color:#173b2e}
+ body:not(.mobile-catalog):not(.has-selection) .catalog-context{display:none}
+ body:not(.mobile-catalog) .testament-shortcuts{display:flex;gap:8px;margin-left:12px}
+ body:not(.mobile-catalog) .testament-shortcuts button{min-width:135px;min-height:36px;padding:6px 13px;border:1px solid #b9985e;border-radius:8px;background:#f6ecdb;color:#19382b;font:500 14px/1.2 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .testament-shortcuts button.active,body:not(.mobile-catalog) .testament-shortcuts button:hover{background:linear-gradient(#285b43,#173c2d);border-color:#9e7b3d;color:#fffdf6}
+ body:not(.mobile-catalog) .gallery-toolbar .density-control{display:flex}
+ body:not(.mobile-catalog) .gallery-toolbar .view-tabs{display:none}
+ body:not(.mobile-catalog) .gallery-toolbar{margin-bottom:6px}
+ body:not(.mobile-catalog) .gallery-toolbar .result-count{font-size:12px}
+body:not(.mobile-catalog) .gallery-grid {
+  --column-gap: 16px;
+  --selected-columns: var(--gallery-columns, 3);
+  --selected-card-width: calc(
+    (100% - (var(--selected-columns) - 1) * var(--column-gap)) / var(--selected-columns)
+  );
+
+  gap: 17px var(--column-gap);
+  grid-template-columns: repeat(
+    auto-fill, minmax(min(100%, max(185px, var(--selected-card-width))), 1fr)
+  );
+}
+ body:not(.mobile-catalog) .card{border-color:#dfd6c3;border-radius:12px;box-shadow:0 3px 9px #362d1a10}
+ body:not(.mobile-catalog) .card-open{background:#eee4d1}
+ body:not(.mobile-catalog) .card-body{align-items:center;text-align:center;padding:5px 12px 12px}
+ body:not(.mobile-catalog) .card-kicker{justify-content:center}
+ body:not(.mobile-catalog) .card-title{font:600 15px/1.2 Georgia,"Times New Roman",serif;margin:0 0 8px}
+ body:not(.mobile-catalog) .card-footer{justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border:0}
+ body:not(.mobile-catalog) .card-footer .prompt-button,body:not(.mobile-catalog) .card-footer .download-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:36px;padding:7px 10px;border:1px solid #d2c19a;border-radius:7px;background:#f0e8d6;color:#22392d;font:500 12px/1.2 Georgia,"Times New Roman",serif}
+ body:not(.mobile-catalog) .card-footer .prompt-button:hover,body:not(.mobile-catalog) .card-footer .download-button:hover{background:#e5d7b8;border-color:#b99d62}
+ body:not(.mobile-catalog) .card-footer .download-button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ body:not(.mobile-catalog) .card-footer .card-size{display:none}
+ body:not(.mobile-catalog) .card-footer .download-button:hover{background:#e5d7b8;border-color:#b99d62}
+
+body:not(.mobile-catalog) .card-footer {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  body:not(.mobile-catalog) {
+    --sidebar-width: clamp(128px, 32vw, 190px);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  body:not(.mobile-catalog)::before {
+    left: var(--sidebar-width);
+  }
+
+  body:not(.mobile-catalog) .sidebar {
+    width: var(--sidebar-width);
+    padding-inline: 8px;
+  }
+
+  body:not(.mobile-catalog) .sidebar-brand {
+    font-size: clamp(14px, 3vw, 23px);
+  }
+
+  body:not(.mobile-catalog) .book-list {
+    max-height: none;
+  }
+
+  body:not(.mobile-catalog) > .page-header,
+  body:not(.mobile-catalog) #results {
+    padding-inline: clamp(8px, 2vw, 16px);
+  }
+
+  body:not(.mobile-catalog) > .page-header .search-bar {
+    width: min(440px, 100%);
+  }
+
+  body:not(.mobile-catalog) .catalog-context,
+  body:not(.mobile-catalog) .testament-shortcuts {
+    flex-wrap: wrap;
+  }
+
+  body:not(.mobile-catalog) .sidebar,
+  body:not(.mobile-catalog) .catalog-context {
+    overflow-wrap: anywhere;
+  }
+}

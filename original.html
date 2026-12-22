@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оригинал картины</title>
+  <style>
+    body { margin: 0; background: #17201b; color: #fff; font: 1rem system-ui, sans-serif; }
+    main { min-height: 100dvh; display: grid; place-items: center; }
+    img { display: block; max-width: 100%; max-height: 100dvh; object-fit: contain; cursor: zoom-in; }
+    img[aria-pressed="true"] { max-width: none; max-height: none; cursor: zoom-out; }
+    [hidden] { display: none; }
+    #status { padding: 1rem; text-align: center; }
+  </style>
+  <script defer src="_каталог/original.js?v=1"></script>
+</head>
+<body>
+  <main>
+    <p id="status" role="status">Загружаем оригинал…</p>
+    <img id="original" alt="" hidden>
+  </main>
+</body>
+</html>
