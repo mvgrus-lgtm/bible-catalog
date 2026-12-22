@@ -98,6 +98,21 @@
   const bookMap = new Map(BOOKS.map(b => [b.name, b]));
   const columnControl = $('columns');
   const mobileCatalog = document.body.classList.contains('mobile-catalog');
+  const backToTop = $('back-to-top');
+  const galleryScroll = mobileCatalog ? window : $('results');
+  if (backToTop) {
+    function updateBackToTop() {
+      const top = mobileCatalog ? window.scrollY : galleryScroll.scrollTop;
+      backToTop.hidden = top <= 1;
+    }
+    galleryScroll.addEventListener('scroll', updateBackToTop, { passive: true });
+    backToTop.addEventListener('click', () => {
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      galleryScroll.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+    updateBackToTop();
+  }
+
   const columnStorageKey = mobileCatalog ? 'bible-catalog-mobile-columns' : 'bible-catalog-columns';
   let columns = mobileCatalog ? '2' : '3';
   try { const saved = localStorage.getItem(columnStorageKey); if (/^[1-6]$/.test(saved || '')) columns = saved; } catch (_) {}

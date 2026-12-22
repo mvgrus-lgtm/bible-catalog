@@ -224,3 +224,32 @@ body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
     min-height: 0;
   }
 }
+
+#back-to-top {
+  position: fixed;
+  z-index: 8;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #a98b52;
+  border-radius: 50%;
+  background: #173c2d;
+  color: #fff8e7;
+  box-shadow: 0 3px 10px #132b2a42;
+}
+#back-to-top:hover {
+  background: #285b43;
+}
+#back-to-top svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
