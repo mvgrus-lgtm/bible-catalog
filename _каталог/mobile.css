@@ -203,3 +203,15 @@ body.mobile-catalog .compact-header{display:flex;flex-wrap:wrap;gap:7px;padding:
   white-space: normal;
   overflow-wrap: anywhere;
 }
+
+.mobile-catalog .detail-dialog .detail-visual {
+  display: grid;
+  height: min(54dvh, 500px);
+  min-height: 0;
+  overflow: hidden;
+}
+.mobile-catalog .detail-dialog .detail-visual img {
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+}

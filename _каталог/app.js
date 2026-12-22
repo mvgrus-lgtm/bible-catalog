@@ -83,7 +83,11 @@
     return result.href;
   }
   async function remoteDiskBlob(encodedPath) {
-    const response = await fetch(await remoteDiskUrl(encodedPath));
+    const prepared = preparedDownload;
+    const href = prepared?.path === encodedPath && Date.now() - prepared.started < 30000
+      ? await prepared.promise.catch(() => remoteDiskUrl(encodedPath))
+      : await remoteDiskUrl(encodedPath);
+    const response = await fetch(href);
     if (!response.ok) throw new Error('Yandex download ' + response.status);
     return response.blob();
   }
@@ -120,9 +124,31 @@
   let searchTimer;
   let ignoreClose = false;
 
+  let preparedDownload;
+  let downloadIntentTimer;
+
+  function prepareDownload(path) {
+    const now = Date.now();
+    if (preparedDownload?.path === path && now - preparedDownload.started < 30000) return;
+    const pending = { path, started: now, href: null };
+    preparedDownload = pending;
+    pending.promise = remoteDiskUrl(path).then(href => {
+      if (new URL(href).protocol !== 'https:') throw new Error('Invalid download link');
+      pending.href = href;
+      return href;
+    });
+    pending.promise.catch(() => {
+      if (preparedDownload === pending) preparedDownload = null;
+    });
+  }
+
   function setLink(node, path, filename) {
     node.hidden = !path;
     node.onclick = null;
+    node.onpointerenter = null;
+    node.onpointerleave = null;
+    node.onpointerdown = null;
+    node.onfocus = null;
     if (!path) { node.removeAttribute('href'); return; }
     if (window.YANDEX_PUBLIC_CATALOG) {
       if (node.hasAttribute('download')) {
@@ -133,8 +159,25 @@
         downloadUrl.searchParams.set('path', '/' + decodeURIComponent(path));
         downloadUrl.searchParams.set('filename', filename || 'Файл');
         node.href = downloadUrl.href;
-        node.onclick = () => toast('Запрос на скачивание отправлен');
-        node.download = filename || 'Файл';
+        node.onpointerenter = event => {
+          if (event.pointerType !== 'mouse') return;
+          clearTimeout(downloadIntentTimer);
+          downloadIntentTimer = setTimeout(() => prepareDownload(path), 180);
+        };
+        node.onpointerleave = () => clearTimeout(downloadIntentTimer);
+        node.onpointerdown = () => prepareDownload(path);
+        node.onfocus = () => prepareDownload(path);
+        node.onclick = () => {
+          const ready = preparedDownload;
+          if (detailImage?.file === path && detailObjectUrl) {
+            node.href = detailObjectUrl;
+          } else if (ready?.path === path && ready.href && Date.now() - ready.started < 30000) {
+            node.href = ready.href;
+          } else {
+            node.href = downloadUrl.href;
+          }
+          toast('Запрос на скачивание отправлен');
+        };
         return;
       }
       const viewer = new URL('original.html', document.baseURI);
@@ -457,6 +500,7 @@
       imageNode.alt = detailImage.title || detailItem.title;
       if (window.YANDEX_PUBLIC_CATALOG) {
         const requestedFile = detailImage.file;
+        prepareDownload(requestedFile);
         remoteDiskBlob(requestedFile).then(blob => {
           if (detailImage && detailImage.file === requestedFile && $('detail-dialog').open) {
             if (!blob.type || !blob.type.startsWith('image/')) throw new Error('Yandex returned a non-image file');
