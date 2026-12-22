@@ -230,7 +230,7 @@
     limit = pageSize;
     saveHash();
     render();
-    $('results').scrollTo({ top: 0, behavior: 'instant' });
+    (mobileCatalog ? window : $('results')).scrollTo({ top: 0, behavior: 'instant' });
   }
   function stat(value, title) { const div = el('div', 'stat'); div.append(el('strong', '', format(value)), el('span', '', title)); return div; }
   $('collection-stats').append(stat(data.images.length, 'картин'), stat(data.prompts.length, 'промптов'), stat(BOOKS.filter(b => data.images.some(i => i.book === b.name)).length, 'книг и разделов'));

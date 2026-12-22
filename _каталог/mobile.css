@@ -232,9 +232,30 @@
   display: none;
 }
 
+html:has(body.mobile-catalog) {
+  overflow: auto;
+}
+body.mobile-catalog {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
 .mobile-catalog .compact-header {
-  margin-top: calc(-1 * var(--header-offset, 0px));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: transform 300ms ease-out;
+}
+.mobile-catalog .compact-header.scroll-hidden {
+  transform: translateY(-100%);
+}
+.mobile-catalog .workspace {
+  flex: 1 0 auto;
+  overflow: visible;
 }
 .mobile-catalog #results {
-  overflow-anchor: none;
+  overflow: visible;
+}
+.mobile-catalog .gallery-toolbar {
+  position: relative;
 }

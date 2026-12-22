@@ -8,38 +8,40 @@
 
 (() => {
   const header = document.querySelector('.mobile-catalog .compact-header');
-  const results = document.getElementById('results');
-  let previousTop = results.scrollTop;
-  let offset = 0;
-  let headerHeight = header.offsetHeight;
+  let previousTop = Math.max(0, window.scrollY);
+  let movement = 0;
+  let hidden = false;
 
-  function updateOffset(value) {
-    offset = Math.max(0, Math.min(headerHeight, value));
-    header.style.setProperty('--header-offset', offset + 'px');
-    header.inert = headerHeight > 0 && offset >= headerHeight;
-    // The larger gallery can clamp scrolling at its lower edge.
-    previousTop = Math.max(0, results.scrollTop);
+  function setHidden(value) {
+    if (value === hidden) return;
+    hidden = value;
+    header.classList.toggle('scroll-hidden', value);
+    header.inert = value;
+    movement = 0;
   }
 
-  new ResizeObserver(() => {
-    headerHeight = header.offsetHeight;
-    updateOffset(offset);
-  }).observe(header);
-
-  results.addEventListener('scroll', () => {
-    const top = Math.max(0, results.scrollTop);
+  window.addEventListener('scroll', () => {
+    const top = Math.max(0, window.scrollY);
     const delta = top - previousTop;
     previousTop = top;
 
-    if (top <= 2) {
-      updateOffset(0);
+    if (top <= 2 || document.body.classList.contains('menu-open')) {
+      setHidden(false);
+      movement = 0;
       return;
     }
 
-    if (!delta || document.body.classList.contains('menu-open') ||
-        header.contains(document.activeElement) ||
-        !document.getElementById('section-menu').hidden) return;
+    if (!delta) return;
+    if (Math.sign(delta) !== Math.sign(movement)) movement = 0;
+    movement += delta;
 
-    updateOffset(offset + delta * (delta < 0 ? 3 : 1));
+    const cardHeight = document.querySelector('#grid .card')?.offsetHeight || 160;
+    if (hidden && movement <= -cardHeight) {
+      setHidden(false);
+    } else if (!hidden && movement >= 18 && top >= header.offsetHeight) {
+      const search = document.getElementById('search');
+      if (document.activeElement === search) search.blur();
+      setHidden(true);
+    }
   }, { passive: true });
 })();
